@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#FAFAF8"/>
+      <stop offset="100%" stop-color="#F0EDE8"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#A67C52"/>
+      <stop offset="100%" stop-color="#C4A882"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Subtle grid pattern -->
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+    <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#E8E6E1" stroke-width="0.5"/>
+  </pattern>
+  <rect width="1200" height="630" fill="url(#grid)" opacity="0.4"/>
+
+  <!-- Left bronze accent bar -->
+  <rect x="0" y="0" width="6" height="630" fill="url(#accent)"/>
+
+  <!-- Bronze accent line top -->
+  <rect x="80" y="80" width="160" height="3" rx="2" fill="url(#accent)" opacity="0.7"/>
+
+  <!-- RK monogram — large background watermark -->
+  <text x="820" y="480" font-family="Georgia, serif" font-size="400" font-weight="700"
+        fill="#A67C52" opacity="0.055" letter-spacing="-0.05em">RK</text>
+
+  <!-- Eyebrow label -->
+  <text x="80" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif"
+        font-size="13" font-weight="700" fill="#A67C52" letter-spacing="0.22em">
+    PORTFOLIO · 2026
+  </text>
+
+  <!-- Name -->
+  <text x="80" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif"
+        font-size="72" font-weight="700" fill="#1C1C1E" letter-spacing="-0.03em">
+    Rithish Krishna A
+  </text>
+
+  <!-- Role -->
+  <text x="80" y="308" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif"
+        font-size="28" font-weight="400" fill="#A67C52" letter-spacing="0.01em">
+    Full Stack &amp; AI Engineer
+  </text>
+
+  <!-- Thin divider -->
+  <rect x="80" y="338" width="80" height="2" rx="1" fill="#A67C52" opacity="0.5"/>
+
+  <!-- Descriptor -->
+  <text x="80" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif"
+        font-size="18" font-weight="400" fill="#6B6B6B">
+    Full Stack Development · AI / ML · Data Analytics · Generative AI
+  </text>
+
+  <!-- Domain pills -->
+  <rect x="80"  y="430" width="130" height="34" rx="17" fill="none" stroke="#E8E6E1" stroke-width="1.5"/>
+  <text x="145" y="452" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif"
+        font-size="12" font-weight="600" fill="#6B6B6B" text-anchor="middle">React · Next.js</text>
+
+  <rect x="224" y="430" width="130" height="34" rx="17" fill="none" stroke="#E8E6E1" stroke-width="1.5"/>
+  <text x="289" y="452" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif"
+        font-size="12" font-weight="600" fill="#6B6B6B" text-anchor="middle">Python · LangGraph</text>
+
+  <rect x="368" y="430" width="130" height="34" rx="17" fill="none" stroke="#E8E6E1" stroke-width="1.5"/>
+  <text x="433" y="452" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif"
+        font-size="12" font-weight="600" fill="#6B6B6B" text-anchor="middle">Gemini · Ollama</text>
+
+  <!-- Bottom bronze accent -->
+  <rect x="0" y="620" width="1200" height="10" fill="url(#accent)" opacity="0.15"/>
+
+  <!-- Bottom left label -->
+  <text x="80" y="610" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif"
+        font-size="12" font-weight="400" fill="#A67C52" opacity="0.7">
+    github.com/Rithishkrish25
+  </text>
+
+  <!-- Bottom right label -->
+  <text x="1120" y="610" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif"
+        font-size="12" font-weight="400" fill="#A67C52" opacity="0.7" text-anchor="end">
+    vkrithish25@gmail.com
+  </text>
+</svg>
