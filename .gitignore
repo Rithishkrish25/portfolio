@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+portfolio-components.zip
+portfolio-review.zip
+tsc_output.txt
