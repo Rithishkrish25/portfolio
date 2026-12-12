@@ -1,215 +1,143 @@
-import { MapPin, Calendar, BookOpen } from "lucide-react";
+import {
+  portfolioProfile,
+  portfolioDomains,
+  PORTFOLIO_EDUCATION,
+} from "@/data/portfolio-content";
 
-const EDUCATION = {
-  degree: "B.Tech – Artificial Intelligence and Data Science",
-  institution: "Ramco Institute of Technology",
-  graduation: "Expected 2028",
-  cgpa: "8.2",
-} as const;
-
-const INTERESTS = [
-  { label: "Full Stack Development", n: "01" },
-  { label: "Artificial Intelligence & ML", n: "02" },
-  { label: "Data Analytics", n: "03" },
-  { label: "Generative AI", n: "04" },
-] as const;
+const leadSentence = portfolioProfile.aboutLead.replace(
+  /^I’m\s+[^,]+,\s*a\s+/,
+  "A ",
+);
 
 export default function About() {
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="section-reveal bg-[var(--color-bg-subtle)] px-6 md:px-8 py-[var(--space-section)] overflow-hidden"
+      className="section-reveal overflow-hidden border-b border-[#D6E0EA]/60 bg-white px-5 py-[var(--space-section)] sm:px-8"
     >
-      <div className="max-w-6xl mx-auto">
-
-        {/* ── Section label ───────────────────────────────────────────── */}
-        <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[var(--color-muted)] mb-4">
-          About Me
-        </p>
-
-        {/* ── Heading with watermark ──────────────────────────────────── */}
-        <div className="relative mb-14">
-          <span
-            className="hidden lg:block absolute -top-8 -left-1 font-black uppercase tracking-tighter select-none pointer-events-none leading-none"
-            style={{ fontSize: "9rem", color: "var(--color-border)", opacity: 0.28 }}
-            aria-hidden="true"
-          >
-            About
-          </span>
-          <h2 id="about-heading" className="relative text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.02em] text-[var(--color-text)] leading-[1.08] max-w-2xl">
-            Building at the intersection of{" "}
-            <span className="font-light" style={{ color: "#A67C52" }}>
-              Technology
-            </span>{" "}
-            <span className="text-[var(--color-muted)] font-light">
-              and Innovation.
-            </span>
-          </h2>
-        </div>
-
-        {/* ── Main two-column layout ──────────────────────────────────── */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-16 lg:gap-20 items-start">
-
-          {/* Left — prose + focus areas */}
-          <div>
-            {/* Pull-quote opening sentence */}
-            <div className="relative pl-5 mb-8">
-              <div
-                className="absolute left-0 top-1 bottom-1 w-[3px] rounded-full"
-                style={{ background: "linear-gradient(180deg,#A67C52,#C4A882,transparent)" }}
+      <div className="mx-auto w-full max-w-[1280px]">
+        <div className="grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-16">
+          {/* ── Heading ───────────────────────────────────────────────── */}
+          <div className="lg:col-span-7">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#101B2D]">
+              <span
+                className="h-[2px] w-8 shrink-0 bg-[#55C6B5]"
                 aria-hidden="true"
               />
-              <p className="text-lg sm:text-xl font-medium text-[var(--color-text)] leading-relaxed">
-                I&rsquo;m Rithish Krishna A, a B.Tech Artificial Intelligence and
-                Data Science student at Ramco Institute of Technology.
-              </p>
+              About
+            </p>
+            <h2
+              id="about-heading"
+              className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#101B2D] sm:text-5xl lg:text-[3.35rem]"
+            >
+              Turning ideas into{" "}
+              <span className="font-normal text-[#667085]">
+                useful applications
+              </span>
+              <span className="text-[#0F766E]">.</span>
+            </h2>
+          </div>
+
+          {/* ── Lead ──────────────────────────────────────────────────── */}
+          <div className="lg:col-span-5 lg:self-end">
+            <p className="border-l-2 border-[#55C6B5] pl-5 text-lg font-medium leading-relaxed text-[#171D29] sm:text-xl">
+              {leadSentence}
+            </p>
+          </div>
+
+          {/* ── Body and focus areas ──────────────────────────────────── */}
+          <div className="lg:col-span-7">
+            <div className="max-w-[62ch] space-y-5">
+              {portfolioProfile.aboutBio.slice(1).map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="text-base leading-relaxed text-[#667085] sm:text-lg sm:leading-relaxed"
+                >
+                  {paragraph}
+                </p>
+              ))}
             </div>
 
-            <div className="space-y-5 mb-10">
-              <p className="text-base sm:text-lg text-[var(--color-muted)] leading-relaxed">
-                I&rsquo;m interested in building practical solutions across Full
-                Stack Development, Artificial Intelligence &amp; Machine Learning,
-                Data Analytics, and Generative AI.
-              </p>
-              <p className="text-base sm:text-lg text-[var(--color-muted)] leading-relaxed">
-                I enjoy turning ideas into useful applications, exploring new
-                technologies, and solving real-world problems through code and data.
-              </p>
-              <p className="text-base sm:text-lg text-[var(--color-muted)] leading-relaxed">
-                I&rsquo;m continuously improving my technical skills through
-                hands-on projects and practical development experience.
-              </p>
-            </div>
-
-            {/* Focus areas — numbered editorial list */}
-            <div className="border-t border-[var(--color-border)] pt-8">
-              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[var(--color-muted)] mb-6">
-                Focus Areas
-              </p>
-              <ul className="space-y-0" role="list">
-                {INTERESTS.map(({ label, n }, i) => (
+            <div className="mt-12 border-t border-[#D6E0EA]/80 pt-8">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#101B2D]">
+                Focus areas
+              </h3>
+              <ul
+                className="mt-6 grid grid-cols-1 gap-x-10 sm:grid-cols-2"
+                role="list"
+              >
+                {portfolioDomains.map((label, i) => (
                   <li
                     key={label}
-                    className={`flex items-center gap-5 py-4 ${i < INTERESTS.length - 1 ? "border-b border-[var(--color-border)]" : ""}`}
+                    className="flex items-baseline gap-3 border-t border-[#D6E0EA]/60 py-4"
                   >
                     <span
-                      className="text-xs font-bold tabular-nums shrink-0"
-                      style={{ color: "#A67C52", opacity: 0.6 }}
+                      className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[#0F766E]"
                       aria-hidden="true"
                     >
-                      {n}
+                      {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-sm font-semibold text-[var(--color-text)] tracking-wide">
+                    <span className="text-[15px] font-medium text-[#171D29]">
                       {label}
                     </span>
-                    <span
-                      className="ml-auto w-4 h-px shrink-0"
-                      style={{ background: "#A67C52", opacity: 0.3 }}
-                      aria-hidden="true"
-                    />
                   </li>
                 ))}
               </ul>
             </div>
           </div>
 
-          {/* Right — education panel */}
-          <div className="relative">
-            {/* Offset background accent */}
-            <div
-              className="absolute -top-3 -right-3 w-full h-full rounded-2xl pointer-events-none"
-              style={{ border: "1px solid #C4A882", opacity: 0.2, borderRadius: 18 }}
-              aria-hidden="true"
-            />
-
-            <div className="relative bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl overflow-hidden">
-              {/* Top bronze accent bar */}
-              <div
-                className="h-[3px] w-full"
-                style={{ background: "linear-gradient(90deg,#A67C52 0%,#C4A882 60%,transparent 100%)" }}
-                aria-hidden="true"
-              />
-
-              <div className="p-7 space-y-7">
-                {/* Header */}
-                <div className="flex items-start justify-between">
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-[0.3em] uppercase mb-1" style={{ color: "#A67C52" }}>
-                      Education
-                    </p>
-                    <h3 className="text-base font-bold text-[var(--color-text)] leading-snug max-w-[200px]">
-                      {EDUCATION.degree}
-                    </h3>
-                  </div>
-                  <span
-                    className="text-4xl font-black leading-none select-none tracking-tighter"
-                    style={{ color: "var(--color-border)", opacity: 0.8 }}
-                    aria-hidden="true"
-                  >
-                    &rsquo;28
-                  </span>
-                </div>
-
-                {/* Divider */}
-                <div className="h-px w-full bg-[var(--color-border)]" aria-hidden="true" />
-
-                {/* Details */}
-                <dl className="space-y-5">
-                  <div className="flex items-start gap-3">
-                    <div
-                      className="mt-0.5 w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                      style={{ background: "var(--color-bronze-tint, #F7F0E6)" }}
-                    >
-                      <MapPin size={13} style={{ color: "#A67C52" }} aria-hidden="true" />
-                    </div>
-                    <div>
-                      <dt className="text-[10px] font-semibold tracking-widest uppercase text-[var(--color-muted)] mb-0.5">Institution</dt>
-                      <dd className="text-sm font-medium text-[var(--color-text)]">{EDUCATION.institution}</dd>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <div
-                      className="mt-0.5 w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                      style={{ background: "var(--color-bronze-tint, #F7F0E6)" }}
-                    >
-                      <Calendar size={13} style={{ color: "#A67C52" }} aria-hidden="true" />
-                    </div>
-                    <div>
-                      <dt className="text-[10px] font-semibold tracking-widest uppercase text-[var(--color-muted)] mb-0.5">Graduation</dt>
-                      <dd className="text-sm font-medium text-[var(--color-text)]">{EDUCATION.graduation}</dd>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <div
-                      className="mt-0.5 w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                      style={{ background: "var(--color-bronze-tint, #F7F0E6)" }}
-                    >
-                      <BookOpen size={13} style={{ color: "#A67C52" }} aria-hidden="true" />
-                    </div>
-                    <div>
-                      <dt className="text-[10px] font-semibold tracking-widest uppercase text-[var(--color-muted)] mb-0.5">CGPA</dt>
-                      <dd className="text-sm font-medium text-[var(--color-text)]">
-                        <span className="text-2xl font-black tracking-tight" style={{ color: "#A67C52" }}>
-                          {EDUCATION.cgpa}
-                        </span>
-                        <span className="text-xs text-[var(--color-muted)] ml-1">/ 10</span>
-                      </dd>
-                    </div>
-                  </div>
-                </dl>
-
-                {/* Bronze accent bar bottom */}
-                <div
-                  className="h-px w-full rounded-full"
-                  style={{ background: "linear-gradient(90deg,#A67C52,#C4A882,transparent)", opacity: 0.35 }}
+          {/* ── Education ─────────────────────────────────────────────── */}
+          <aside
+            aria-labelledby="education-heading"
+            className="lg:col-span-5"
+          >
+            <div className="rounded-2xl border border-[#D6E0EA]/80 bg-[#F5F6F8] p-6 shadow-[var(--shadow-sm)] sm:p-8">
+              <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#101B2D]">
+                <span
+                  className="h-[2px] w-8 shrink-0 bg-[#55C6B5]"
                   aria-hidden="true"
                 />
-              </div>
+                Education
+              </p>
+              <h3
+                id="education-heading"
+                className="mt-5 font-display text-xl font-semibold leading-snug text-[#101B2D]"
+              >
+                {PORTFOLIO_EDUCATION.degree}
+              </h3>
+
+              <dl className="mt-7 divide-y divide-[#D6E0EA]/70">
+                <div className="py-4 first:pt-0">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#667085]">
+                    Institution
+                  </dt>
+                  <dd className="mt-1.5 text-[15px] font-medium text-[#171D29]">
+                    {PORTFOLIO_EDUCATION.institution}
+                  </dd>
+                </div>
+                <div className="py-4">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#667085]">
+                    Graduation
+                  </dt>
+                  <dd className="mt-1.5 text-[15px] font-medium text-[#171D29]">
+                    {PORTFOLIO_EDUCATION.graduation}
+                  </dd>
+                </div>
+                <div className="py-4 last:pb-0">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#667085]">
+                    CGPA
+                  </dt>
+                  <dd className="mt-1.5 text-[#171D29]">
+                    <span className="font-display text-3xl font-bold tracking-tight text-[#101B2D]">
+                      {PORTFOLIO_EDUCATION.cgpa}
+                    </span>
+                    <span className="ml-1.5 text-sm text-[#667085]">/ 10</span>
+                  </dd>
+                </div>
+              </dl>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>

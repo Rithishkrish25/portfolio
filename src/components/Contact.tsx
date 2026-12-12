@@ -1,172 +1,139 @@
-import { Mail, ArrowUpRight, GitBranch, ExternalLink, FileDown } from "lucide-react";
+import { ArrowUpRight, ExternalLink, FileDown, GitBranch, Mail } from "lucide-react";
+import { portfolioProfile } from "@/data/portfolio-content";
 
 const CONTACT_ITEMS = [
   {
     id: "email",
     label: "Email",
-    value: "vkrithish25@gmail.com",
-    href: "mailto:vkrithish25@gmail.com",
+    value: portfolioProfile.email,
+    href: `mailto:${portfolioProfile.email}`,
     cta: "Send a message",
     Icon: Mail,
     external: false,
-    primary: true,
     download: false,
   },
   {
     id: "linkedin",
     label: "LinkedIn",
-    value: "rithish-krishna-a",
-    href: "https://linkedin.com/in/rithish-krishna-a-a302a1327",
+    value: portfolioProfile.linkedinHandle,
+    href: portfolioProfile.linkedin,
     cta: "Connect",
     Icon: ExternalLink,
     external: true,
-    primary: false,
     download: false,
   },
   {
     id: "github",
     label: "GitHub",
-    value: "github.com/Rithishkrish25",
-    href: "https://github.com/Rithishkrish25",
+    value: `github.com/${portfolioProfile.githubHandle}`,
+    href: portfolioProfile.github,
     cta: "View repositories",
     Icon: GitBranch,
     external: true,
-    primary: false,
     download: false,
   },
   {
     id: "resume",
     label: "Resume",
     value: "Download PDF",
-    href: "/resume.pdf",
+    href: portfolioProfile.resume,
     cta: "Download",
     Icon: FileDown,
     external: false,
-    primary: false,
     download: true,
   },
 ] as const;
+
+const FOCUS_RING =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#101B2D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F6F8]";
 
 export default function Contact() {
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="section-reveal bg-[var(--color-bg-subtle)] px-6 md:px-8 py-[var(--space-section)] overflow-hidden"
+      className="section-reveal bg-[#F5F6F8] px-5 py-[var(--space-section)] sm:px-8"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="mx-auto w-full max-w-[1280px]">
+        <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-16">
+          {/* ── Heading ───────────────────────────────────────────────── */}
+          <div className="lg:col-span-7">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#101B2D]">
+              <span
+                className="h-[2px] w-8 shrink-0 bg-[#55C6B5]"
+                aria-hidden="true"
+              />
+              Contact
+            </p>
+            <h2
+              id="contact-heading"
+              className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#101B2D] sm:text-5xl lg:text-[3.35rem]"
+            >
+              Let&rsquo;s build{" "}
+              <span className="font-normal text-[#667085]">
+                something meaningful
+              </span>
+              <span className="text-[#0F766E]">.</span>
+            </h2>
+          </div>
 
-        <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[var(--color-muted)] mb-4">
-          Contact
-        </p>
-
-        {/* ── Prominent heading ───────────────────────────────────────── */}
-        <div className="mb-16">
-          <h2 id="contact-heading" className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] text-[var(--color-text)] leading-[1.0]">
-            Let&rsquo;s Build
-            <br />
-            Something{" "}
-            <span className="font-light" style={{ color: "#A67C52" }}>
-              Meaningful
-            </span>
-            <span style={{ color: "#A67C52" }}>.</span>
-          </h2>
-          <p className="mt-6 text-base sm:text-lg text-[var(--color-muted)] leading-relaxed max-w-lg">
+          {/* ── Introduction ──────────────────────────────────────────── */}
+          <p className="max-w-[46ch] text-base leading-relaxed text-[#667085] sm:text-lg lg:col-span-5 lg:self-end">
             I&rsquo;m open to opportunities, collaborations, and conversations
-            around Full Stack Development, AI, Data Analytics, and Generative AI.
+            around Full Stack Development, AI, Data Analytics, and
+            Generative AI.
           </p>
         </div>
 
-        {/* ── Contact items — full-width stacked layout ───────────────── */}
-        <div className="space-y-3">
-          {CONTACT_ITEMS.map(({ id, label, value, href, cta, Icon, external, primary, download }) => (
-            <a
-              key={id}
-              href={href}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noopener noreferrer" : undefined}
-              download={download || undefined}
-              aria-label={
-                id === "email"   ? "Send email to Rithish Krishna A"       :
-                id === "resume"  ? "Download Rithish Krishna A resume PDF"  :
-                `Visit Rithish Krishna A on ${label}`
-              }
-              className="group flex items-center gap-5 w-full rounded-xl border transition-all duration-300 overflow-hidden"
-              style={{
-                background:   primary ? "#1C1C1E" : "var(--color-surface)",
-                borderColor:  primary ? "#1C1C1E" : "var(--color-border)",
-              }}
-            >
-              {/* Left bronze accent stripe — email only */}
-              <div
-                className="w-1 self-stretch shrink-0"
-                style={{
-                  background: "linear-gradient(180deg,#A67C52,#C4A882)",
-                  opacity: primary ? 0.6 : 0,
-                }}
-                aria-hidden="true"
-              />
-
-              {/* Icon box */}
-              <div
-                className="flex items-center justify-center w-11 h-11 rounded-xl shrink-0 my-4 ml-1"
-                style={{
-                  background: primary ? "rgba(255,255,255,0.08)" : "var(--color-bronze-tint, #F7F0E6)",
-                }}
+        {/* ── Contact rows ────────────────────────────────────────────── */}
+        <div className="mt-14 divide-y divide-[#D6E0EA]/80 border-y border-[#D6E0EA]">
+          {CONTACT_ITEMS.map(
+            ({ id, label, value, href, cta, Icon, external, download }) => (
+              <a
+                key={id}
+                href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+                download={download || undefined}
+                aria-label={
+                  id === "email"
+                    ? `Send email to ${portfolioProfile.name}`
+                    : id === "resume"
+                      ? `Download ${portfolioProfile.name} resume PDF`
+                      : `Visit ${portfolioProfile.name} on ${label}`
+                }
+                className={`group flex items-center gap-4 rounded-lg px-2 py-5 transition-colors duration-200 hover:bg-white motion-reduce:transition-none sm:gap-6 sm:px-4 ${FOCUS_RING}`}
               >
-                <Icon
-                  size={17}
-                  style={{ color: primary ? "#C4A882" : "#A67C52" }}
-                  aria-hidden="true"
-                />
-              </div>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#D6E0EA]/80 bg-white text-[#101B2D] shadow-sm">
+                  <Icon size={17} aria-hidden="true" />
+                </span>
 
-              {/* Text */}
-              <div className="flex-1 min-w-0 py-4">
-                <p
-                  className="text-[10px] font-semibold tracking-[0.25em] uppercase mb-0.5"
-                  style={{ color: primary ? "rgba(255,255,255,0.4)" : "#A67C52" }}
-                >
-                  {label}
-                </p>
-                <p
-                  className="text-sm font-semibold truncate"
-                  style={{ color: primary ? "#FFFFFF" : "var(--color-text)" }}
-                >
-                  {value}
-                </p>
-              </div>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0F766E]">
+                    {label}
+                  </span>
+                  <span className="mt-1 block break-words text-base font-semibold leading-snug text-[#101B2D] sm:text-lg">
+                    {value}
+                  </span>
+                </span>
 
-              {/* CTA + arrow — hidden on small mobile */}
-              <div
-                className="hidden sm:flex items-center gap-2 pr-6 shrink-0 transition-all duration-200 group-hover:gap-3"
-                style={{ color: primary ? "rgba(255,255,255,0.5)" : "var(--color-muted)" }}
-              >
-                <span className="text-xs font-medium">{cta}</span>
+                <span className="hidden shrink-0 items-center gap-2 text-sm font-semibold text-[#667085] transition-colors duration-200 group-hover:text-[#101B2D] motion-reduce:transition-none sm:flex">
+                  {cta}
+                  <ArrowUpRight
+                    size={14}
+                    aria-hidden="true"
+                    className="opacity-70 motion-safe:transition-transform motion-safe:duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </span>
                 <ArrowUpRight
-                  size={13}
-                  className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  size={16}
                   aria-hidden="true"
+                  className="shrink-0 text-[#667085] sm:hidden"
                 />
-              </div>
-
-              {/* Mobile arrow only */}
-              <div
-                className="sm:hidden pr-5 shrink-0"
-                style={{ color: primary ? "rgba(255,255,255,0.4)" : "var(--color-muted)" }}
-              >
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </div>
-            </a>
-          ))}
+              </a>
+            ),
+          )}
         </div>
-
-        {/* ── Decorative bottom rule ──────────────────────────────────── */}
-        <div
-          className="mt-14 h-px w-full"
-          style={{ background: "linear-gradient(90deg,#A67C52,#C4A882,transparent)", opacity: 0.3 }}
-          aria-hidden="true"
-        />
       </div>
     </section>
   );
