@@ -1,85 +1,115 @@
-import { Mail, ExternalLink, GitBranch, ArrowUpRight } from "lucide-react";
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { ArrowUpRight, ExternalLink, GitBranch, Mail } from "lucide-react";
+import { portfolioProfile } from "@/data/portfolio-content";
 
 const BASE_NAV_LINKS = [
-  { label: "Home",         href: "#hero"       },
-  { label: "About",        href: "#about"      },
-  { label: "Skills",       href: "#skills"     },
-  { label: "Projects",     href: "#projects"   },
-  { label: "Experience",   href: "#experience" },
-  { label: "Contact",      href: "#contact"    },
+  { label: "Home", href: "#hero" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" },
 ] as const;
 
-const CERT_LINK = { label: "Certificates", href: "#certifications" } as const;
+const CERT_LINK = { label: "Certifications", href: "#certifications" } as const;
 
 const SOCIAL_LINKS = [
-  { id: "github",   label: "GitHub",   href: "https://github.com/Rithishkrish25",                   Icon: GitBranch   },
-  { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com/in/rithish-krishna-a-a302a1327", Icon: ExternalLink },
-  { id: "email",    label: "Email",    href: "mailto:vkrithish25@gmail.com",                         Icon: Mail        },
+  {
+    id: "github",
+    label: "GitHub",
+    href: portfolioProfile.github,
+    Icon: GitBranch,
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: portfolioProfile.linkedin,
+    Icon: ExternalLink,
+  },
+  {
+    id: "email",
+    label: "Email",
+    href: `mailto:${portfolioProfile.email}`,
+    Icon: Mail,
+  },
 ] as const;
 
-export default function Footer({ showCertifications = false }: { showCertifications?: boolean }) {
-  /* Build nav list: insert Certificates link before Contact when real certs exist */
+const FOCUS_RING =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#55C6B5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#101B2D]";
+
+const subscribeYear = () => () => undefined;
+
+export default function Footer({
+  showCertifications = false,
+}: {
+  showCertifications?: boolean;
+}) {
   const navLinks = showCertifications
     ? [
-        ...BASE_NAV_LINKS.slice(0, 5),   /* Home → Experience */
+        ...BASE_NAV_LINKS.slice(0, 5),
         CERT_LINK,
-        BASE_NAV_LINKS[BASE_NAV_LINKS.length - 1], /* Contact */
+        BASE_NAV_LINKS[BASE_NAV_LINKS.length - 1],
       ]
     : [...BASE_NAV_LINKS];
 
+  const year = useSyncExternalStore(
+    subscribeYear,
+    () => new Date().getFullYear(),
+    () => Number(portfolioProfile.year),
+  );
+
   return (
-    <footer
-      className="relative overflow-hidden px-6 md:px-8 pt-16 pb-8"
-      style={{ background: "#1A1917" }}
-    >
-      {/* Very subtle diagonal lines texture */}
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage: "repeating-linear-gradient(45deg,#C4A882 0,#C4A882 1px,transparent 0,transparent 50%)",
-          backgroundSize: "20px 20px",
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Bronze top accent */}
-      <div
-        className="absolute top-0 left-0 right-0 h-[2px]"
-        style={{ background: "linear-gradient(90deg,transparent,#A67C52 20%,#C4A882 60%,transparent)" }}
-        aria-hidden="true"
-      />
-
-      <div className="relative max-w-6xl mx-auto">
-
-        {/* ── Main footer grid ──────────────────────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] gap-10 pb-12 border-b border-white/[0.06]">
-
+    <footer className="bg-[#101B2D] px-5 pb-8 pt-16 text-[#D6E0EA] sm:px-8">
+      <div className="mx-auto w-full max-w-[1280px]">
+        {/* ── Main footer grid ────────────────────────────────────────── */}
+        <div className="grid grid-cols-1 gap-10 border-b border-[#D6E0EA]/15 pb-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
           {/* Brand column */}
           <div className="space-y-5">
             <a
               href="#hero"
-              className="inline-flex items-baseline gap-0.5 hover:opacity-80 transition-opacity select-none"
-              aria-label="Rithish Krishna A — back to top"
+              aria-label={`${portfolioProfile.name} — back to top`}
+              className={`group inline-flex items-center gap-3 rounded-md ${FOCUS_RING}`}
             >
-              <span className="text-2xl font-black tracking-tight text-white">RK</span>
-              <span className="text-2xl font-black" style={{ color: "#A67C52" }}>.</span>
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#55C6B5] font-display text-[13px] font-bold tracking-[0.08em] text-[#101B2D] transition-colors duration-200 group-hover:bg-white motion-reduce:transition-none"
+              >
+                {portfolioProfile.monogram}
+              </span>
+              <span className="leading-tight">
+                <span className="block font-display text-[15px] font-semibold tracking-tight text-white">
+                  {portfolioProfile.name}
+                </span>
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D6E0EA]">
+                  {portfolioProfile.role}
+                </span>
+              </span>
             </a>
-            <p className="text-sm leading-relaxed max-w-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
-              Building practical solutions through code, data and intelligent systems.
+            <p className="max-w-xs text-sm leading-relaxed text-[#D6E0EA]">
+              Building practical solutions through code, data and intelligent
+              systems.
             </p>
-            {/* Social icons row */}
             <div className="flex items-center gap-3 pt-1">
               {SOCIAL_LINKS.map(({ id, label, href, Icon }) => (
                 <a
                   key={id}
                   href={href}
                   target={href.startsWith("mailto") ? undefined : "_blank"}
-                  rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
-                  aria-label={id === "email" ? "Send email to Rithish Krishna A" : `Visit Rithish Krishna A on ${label}`}
-                  className="flex items-center justify-center w-9 h-9 rounded-lg border transition-all duration-200 hover:border-[#A67C52] hover:bg-[#A67C52]/10"
-                  style={{ borderColor: "rgba(255,255,255,0.1)" }}
+                  rel={
+                    href.startsWith("mailto")
+                      ? undefined
+                      : "noopener noreferrer"
+                  }
+                  aria-label={
+                    id === "email"
+                      ? `Send email to ${portfolioProfile.name}`
+                      : `Visit ${portfolioProfile.name} on ${label}`
+                  }
+                  className={`flex h-10 w-10 items-center justify-center rounded-lg border border-[#D6E0EA]/25 text-[#D6E0EA] transition-colors duration-200 hover:border-[#55C6B5]/60 hover:text-white motion-reduce:transition-none ${FOCUS_RING}`}
                 >
-                  <Icon size={15} style={{ color: "rgba(255,255,255,0.5)" }} aria-hidden="true" />
+                  <Icon size={15} aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -87,7 +117,7 @@ export default function Footer({ showCertifications = false }: { showCertificati
 
           {/* Navigation */}
           <nav aria-label="Footer navigation">
-            <p className="text-[10px] font-semibold tracking-[0.25em] uppercase mb-5" style={{ color: "rgba(255,255,255,0.3)" }}>
+            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#55C6B5]">
               Navigation
             </p>
             <ul className="space-y-3" role="list">
@@ -95,14 +125,13 @@ export default function Footer({ showCertifications = false }: { showCertificati
                 <li key={href}>
                   <a
                     href={href}
-                    className="group inline-flex items-center gap-1.5 text-sm transition-colors duration-200"
-                    style={{ color: "rgba(255,255,255,0.5)" }}
+                    className={`group inline-flex items-center gap-1.5 rounded text-sm text-[#D6E0EA] transition-colors duration-200 hover:text-white motion-reduce:transition-none ${FOCUS_RING}`}
                   >
-                    <span className="group-hover:text-white transition-colors duration-200">{label}</span>
+                    <span>{label}</span>
                     <ArrowUpRight
                       size={11}
-                      className="opacity-0 group-hover:opacity-60 transition-opacity duration-200 -translate-y-0.5"
                       aria-hidden="true"
+                      className="text-[#55C6B5] opacity-0 transition-opacity duration-200 group-hover:opacity-100 motion-reduce:transition-none"
                     />
                   </a>
                 </li>
@@ -112,7 +141,7 @@ export default function Footer({ showCertifications = false }: { showCertificati
 
           {/* Connect */}
           <div>
-            <p className="text-[10px] font-semibold tracking-[0.25em] uppercase mb-5" style={{ color: "rgba(255,255,255,0.3)" }}>
+            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#55C6B5]">
               Connect
             </p>
             <ul className="space-y-4" role="list">
@@ -121,21 +150,27 @@ export default function Footer({ showCertifications = false }: { showCertificati
                   <a
                     href={href}
                     target={href.startsWith("mailto") ? undefined : "_blank"}
-                    rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
-                    aria-label={id === "email" ? "Send email to Rithish Krishna A" : `Visit Rithish Krishna A on ${label}`}
-                    className="group flex items-center gap-3 transition-all duration-200"
+                    rel={
+                      href.startsWith("mailto")
+                        ? undefined
+                        : "noopener noreferrer"
+                    }
+                    aria-label={
+                      id === "email"
+                        ? `Send email to ${portfolioProfile.name}`
+                        : `Visit ${portfolioProfile.name} on ${label}`
+                    }
+                    className={`group flex items-center gap-3 rounded-md ${FOCUS_RING}`}
                   >
-                    <div
-                      className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-all duration-200 group-hover:bg-[#A67C52]/15"
-                      style={{ background: "rgba(255,255,255,0.05)" }}
-                    >
-                      <Icon size={13} style={{ color: "#A67C52" }} aria-hidden="true" />
-                    </div>
-                    <span
-                      className="text-sm transition-colors duration-200 group-hover:text-white truncate"
-                      style={{ color: "rgba(255,255,255,0.5)" }}
-                    >
-                      {id === "email" ? "vkrithish25@gmail.com" : id === "github" ? "Rithishkrish25" : "rithish-krishna-a"}
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#D6E0EA]/20 bg-white/5 text-[#D6E0EA] transition-colors duration-200 group-hover:border-[#55C6B5]/60 group-hover:text-white motion-reduce:transition-none">
+                      <Icon size={14} aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 truncate text-sm text-[#D6E0EA] transition-colors duration-200 group-hover:text-white motion-reduce:transition-none">
+                      {id === "email"
+                        ? portfolioProfile.email
+                        : id === "github"
+                          ? portfolioProfile.githubHandle
+                          : portfolioProfile.linkedinHandle}
                     </span>
                   </a>
                 </li>
@@ -144,13 +179,13 @@ export default function Footer({ showCertifications = false }: { showCertificati
           </div>
         </div>
 
-        {/* ── Bottom bar ───────────────────────────────────────────────── */}
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <p className="text-xs" style={{ color: "rgba(255,255,255,0.3)" }}>
-            © 2026 Rithish Krishna A. All rights reserved.
+        {/* ── Bottom bar ──────────────────────────────────────────────── */}
+        <div className="flex flex-col gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-[#D6E0EA]">
+            © {year} {portfolioProfile.name}. All rights reserved.
           </p>
-          <p className="text-xs" style={{ color: "rgba(255,255,255,0.25)" }}>
-            Designed &amp; built by Rithish Krishna A
+          <p className="text-xs text-[#D6E0EA]">
+            Designed &amp; built by {portfolioProfile.name}
           </p>
         </div>
       </div>

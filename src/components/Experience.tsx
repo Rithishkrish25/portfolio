@@ -1,163 +1,134 @@
-import { MapPin, Calendar, Clock, ArrowRight } from "lucide-react";
-
-const RESPONSIBILITIES = [
-  "Building and iterating on interactive educational lab interfaces for the Thiran workforce programme.",
-  "Implementing features and UI components using React and TypeScript in a production codebase.",
-  "Improving responsiveness and resolving cross-browser layout issues across multiple lab modules.",
-  "Applying modern frontend practices — component architecture, accessibility and performance — to real user-facing screens.",
-] as const;
-
-const TECH_TAGS = ["React","TypeScript","Frontend Development","UI/UX"] as const;
+import { PORTFOLIO_EXPERIENCE } from "@/data/portfolio-content";
 
 export default function Experience() {
   return (
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="section-reveal bg-[var(--color-bg)] px-6 md:px-8 py-[var(--space-section)] overflow-hidden"
+      className="section-reveal border-b border-[#D6E0EA]/60 bg-[#F5F6F8] px-5 py-[var(--space-section)] sm:px-8"
     >
-      <div className="max-w-6xl mx-auto">
-
-        <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[var(--color-muted)] mb-4">
-          Experience
-        </p>
-
-        <h2 id="experience-heading" className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.02em] text-[var(--color-text)] leading-[1.08] mb-14 max-w-2xl">
-          Where I&rsquo;ve been{" "}
-          <span className="text-[var(--color-muted)] font-light">
-            working<span style={{ color: "#A67C52" }}>.</span>
-          </span>
-        </h2>
-
-        {/* ── Editorial layout: year column + content ─────────────────── */}
-        <div className="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-0 md:gap-10 items-start">
-
-          {/* Year / date column */}
-          <div className="hidden md:flex flex-col items-start pt-8 select-none" aria-hidden="true">
-            <span
-              className="text-[3.5rem] font-black leading-none tracking-tighter"
-              style={{ color: "#A67C52", opacity: 0.25 }}
+      <div className="mx-auto w-full max-w-[1280px]">
+        <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-16">
+          {/* ── Heading ───────────────────────────────────────────────── */}
+          <div className="lg:col-span-7">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#101B2D]">
+              <span
+                className="h-[2px] w-8 shrink-0 bg-[#55C6B5]"
+                aria-hidden="true"
+              />
+              Experience
+            </p>
+            <h2
+              id="experience-heading"
+              className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#101B2D] sm:text-5xl lg:text-[3.35rem]"
             >
-              2026
-            </span>
-            {/* Vertical line */}
-            <div
-              className="mt-4 w-px self-center ml-6"
-              style={{ height: 320, background: "linear-gradient(180deg,#A67C52 0%,transparent 100%)", opacity: 0.2 }}
-            />
+              Where I&rsquo;ve been{" "}
+              <span className="font-normal text-[#667085]">working</span>
+              <span className="text-[#0F766E]">.</span>
+            </h2>
           </div>
 
-          {/* Experience card */}
-          <article className="relative bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl overflow-hidden hover:border-[var(--color-muted)] transition-all duration-300 hover:shadow-[0_4px_32px_rgba(166,124,82,0.08)]">
+          {/* ── Introduction ──────────────────────────────────────────── */}
+          <p className="max-w-[46ch] text-base leading-relaxed text-[#667085] sm:text-lg lg:col-span-5 lg:self-end">
+            Internship experience spanning full-stack web development and AI.
+          </p>
+        </div>
 
-            {/* Top bronze accent */}
-            <div
-              className="h-[3px] w-full"
-              style={{ background: "linear-gradient(90deg,#A67C52,#C4A882,transparent)" }}
-              aria-hidden="true"
-            />
-
-            <div className="p-8 md:p-10">
-
-              {/* Role header */}
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-7">
-                <div className="space-y-3">
-                  {/* Ongoing badge */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-subtle)]">
-                    <span className="relative flex h-1.5 w-1.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-                    </span>
-                    <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[var(--color-muted)]">
-                      Ongoing
-                    </span>
-                  </div>
-                  <h3 className="text-2xl font-bold tracking-tight text-[var(--color-text)] leading-snug">
-                    Full Stack Web Development
-                    <span className="block font-light text-[var(--color-muted)]">Intern</span>
-                  </h3>
-                </div>
-
-                {/* Decorative index */}
-                <span
-                  className="hidden sm:block text-[4rem] font-black leading-none select-none shrink-0"
-                  style={{ color: "var(--color-border)", opacity: 0.6 }}
-                  aria-hidden="true"
-                >
-                  01
-                </span>
-              </div>
-
-              {/* Meta row */}
-              <div className="flex flex-wrap gap-4 mb-7 pb-7 border-b border-[var(--color-border)]">
-                <div className="flex items-center gap-2">
-                  <div
-                    className="w-6 h-6 rounded-md flex items-center justify-center shrink-0"
-                    style={{ background: "var(--color-bronze-tint, #F7F0E6)" }}
+        {/* ── Timeline rows ───────────────────────────────────────────── */}
+        <div className="mt-14 divide-y divide-[#D6E0EA]/80 border-y border-[#D6E0EA]">
+          {PORTFOLIO_EXPERIENCE.map((exp) => {
+            const headingId = `${exp.id}-heading`;
+            return (
+              <article
+                key={exp.id}
+                aria-labelledby={headingId}
+                className="grid grid-cols-1 gap-y-4 py-10 md:grid-cols-12 md:gap-x-10 lg:gap-x-16"
+              >
+                {/* ── Meta rail ─────────────────────────────────────── */}
+                <div className="md:col-span-12 lg:col-span-3">
+                  <p
+                    className="font-mono text-sm font-semibold tabular-nums text-[#0F766E]"
+                    aria-hidden="true"
                   >
-                    <MapPin size={12} style={{ color: "#A67C52" }} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <span className="text-sm font-semibold text-[var(--color-text)]">Tarcin</span>
-                    <span className="text-sm text-[var(--color-muted)]"> — Thiran Workforce Programme</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <div
-                    className="w-6 h-6 rounded-md flex items-center justify-center shrink-0"
-                    style={{ background: "var(--color-bronze-tint, #F7F0E6)" }}
-                  >
-                    <Calendar size={12} style={{ color: "#A67C52" }} aria-hidden="true" />
-                  </div>
-                  <span className="text-sm text-[var(--color-muted)]">Nov 2026 — May 2027</span>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <div
-                    className="w-6 h-6 rounded-md flex items-center justify-center shrink-0"
-                    style={{ background: "var(--color-bronze-tint, #F7F0E6)" }}
-                  >
-                    <Clock size={12} style={{ color: "#A67C52" }} aria-hidden="true" />
-                  </div>
-                  <span className="text-sm text-[var(--color-muted)]">6-month programme</span>
-                </div>
-              </div>
-
-              {/* Responsibilities */}
-              <ul className="space-y-4 mb-7" role="list">
-                {RESPONSIBILITIES.map((item, i) => (
-                  <li key={item} className="flex items-start gap-4">
-                    <div className="flex items-center gap-2 shrink-0 mt-0.5">
+                    {exp.index}
+                  </p>
+                  <p className="mt-2 text-[15px] font-semibold text-[#101B2D] lg:mt-4">
+                    {exp.period}
+                  </p>
+                  {exp.duration && (
+                    <p className="mt-1 text-sm text-[#667085]">
+                      {exp.duration}
+                    </p>
+                  )}
+                  {exp.status && (
+                    <p className="mt-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0F766E]">
                       <span
-                        className="text-[10px] font-bold tabular-nums"
-                        style={{ color: "#A67C52", opacity: 0.5 }}
+                        className="h-[5px] w-[5px] shrink-0 rotate-45 bg-[#55C6B5]"
                         aria-hidden="true"
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <ArrowRight size={12} style={{ color: "#A67C52", opacity: 0.4 }} aria-hidden="true" />
-                    </div>
-                    <p className="text-sm text-[var(--color-muted)] leading-relaxed">{item}</p>
-                  </li>
-                ))}
-              </ul>
+                      />
+                      {exp.status}
+                    </p>
+                  )}
+                </div>
 
-              {/* Tech tags */}
-              <ul className="flex flex-wrap gap-2" role="list" aria-label="Technologies used">
-                {TECH_TAGS.map((tag) => (
-                  <li key={tag}>
-                    <span
-                      className="inline-block px-3 py-1 rounded border text-xs font-medium leading-none"
-                      style={{ borderColor: "#C4A882", color: "#A67C52", background: "var(--color-bronze-tint, #F7F0E6)" }}
-                    >
-                      {tag}
+                {/* ── Role ──────────────────────────────────────────── */}
+                <div className="md:col-span-12 lg:col-span-9">
+                  <h3
+                    id={headingId}
+                    className="font-display text-2xl font-bold leading-tight tracking-tight text-[#101B2D] sm:text-3xl"
+                  >
+                    {exp.roleTitle}{" "}
+                    <span className="font-normal text-[#667085]">
+                      {exp.roleSuffix}
                     </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
+                  </h3>
+                  <p className="mt-2.5 text-base text-[#667085]">
+                    <span className="font-semibold text-[#171D29]">
+                      {exp.company}
+                    </span>
+                    {exp.programme && <> — {exp.programme}</>}
+                  </p>
+
+                  {exp.responsibilities.length > 0 && (
+                    <ul className="mt-6 max-w-[62ch] space-y-3.5" role="list">
+                      {exp.responsibilities.map((item) => (
+                        <li key={item} className="flex items-start gap-3">
+                          <span
+                            className="mt-[9px] h-[5px] w-[5px] shrink-0 rotate-45 bg-[#55C6B5]"
+                            aria-hidden="true"
+                          />
+                          <p className="text-base leading-relaxed text-[#667085]">
+                            {item}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {exp.techs.length > 0 && (
+                    <ul
+                      className="mt-7 flex flex-wrap gap-x-5 gap-y-2"
+                      role="list"
+                      aria-label={`${exp.company} technologies`}
+                    >
+                      {exp.techs.map((tech) => (
+                        <li
+                          key={tech}
+                          className="flex items-center gap-2 text-sm font-medium text-[#171D29]"
+                        >
+                          <span
+                            className="h-[5px] w-[5px] shrink-0 rotate-45 bg-[#55C6B5]"
+                            aria-hidden="true"
+                          />
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

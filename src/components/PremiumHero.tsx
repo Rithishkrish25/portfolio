@@ -1,58 +1,127 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
+import { portfolioProfile } from "@/data/portfolio-content";
+import { HeroSculptureFallback } from "@/components/HeroSculpture3D";
 
-type PremiumHeroProps = {
-  name?: string;
-  role?: string;
-  intro?: string;
-  photoSrc?: string;
-  resumeHref?: string;
-};
+const HeroSculpture3D = dynamic(
+  () => import("@/components/HeroSculpture3D"),
+  {
+    ssr: false,
+    loading: () => <HeroSculptureFallback />,
+  }
+);
 
-export default function PremiumHero({
-  name = "Rithish Krishna A",
-  role = "Full Stack & AI Engineer",
-  intro = "Building full-stack web apps and AI-powered tools — from a generative AI academic platform to a natural language property search engine.",
-  photoSrc = "/images/profile.jpg",
-  resumeHref = "/resume.pdf",
-}: PremiumHeroProps) {
+export default function PremiumHero() {
   return (
     <section id="hero" className="premium-hero">
-      <div className="premium-hero__copy">
-        <p className="premium-eyebrow"><span /> PORTFOLIO · 2026</p>
-        <h1>
-          <span className="premium-hero__hello">Hello, I&apos;m</span>
-          <span className="premium-hero__name">{name}</span>
-        </h1>
-        <p className="premium-hero__role">{role}</p>
-        <p className="premium-hero__intro">{intro}</p>
-        <div className="premium-hero__actions">
-          <Link className="premium-button premium-button--primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></Link>
-          <a className="premium-button premium-button--quiet" href={resumeHref} target="_blank" rel="noreferrer">View resume <span aria-hidden="true">↗</span></a>
-        </div>
-        <div className="premium-hero__socials">
-          <a href="https://github.com/Rithishkrish25" target="_blank" rel="noreferrer" aria-label="GitHub profile">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="https://linkedin.com/in/rithish-krishna-a-a302a1327" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a href="mailto:vkrithish25@gmail.com" aria-label="Send email">Email <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-
-      <div className="premium-portrait-wrap" aria-label="Profile portrait">
-        {/* Orbit container — overflow hidden clips rings on mobile without touching card shadow */}
-        <div className="premium-portrait-orbits" aria-hidden="true">
-          <div className="premium-portrait-orbit premium-portrait-orbit--one" />
-          <div className="premium-portrait-orbit premium-portrait-orbit--two" />
-        </div>
-        <div className="premium-portrait-card">
-          <div className="premium-portrait-card__top"><span>RK / 01</span><span>FULL STACK · AI</span></div>
-          <div className="premium-portrait-card__image">
-            <Image src={photoSrc} alt={`${name} profile photograph`} fill priority sizes="(max-width: 800px) 80vw, 420px" className="premium-portrait-img" />
+      <div className="premium-hero__bg" aria-hidden="true" />
+      <div className="premium-hero__grid">
+        {/* Left: Copy column */}
+        <div className="premium-hero__copy">
+          <p className="premium-eyebrow">
+            <span className="premium-eyebrow__dot" aria-hidden="true" />
+            PORTFOLIO · {portfolioProfile.year}
+          </p>
+          <h1 className="premium-hero__title">
+            <span className="premium-hero__greeting">Hello, I&apos;m</span>
+            <span className="premium-hero__name">{portfolioProfile.name}</span>
+          </h1>
+          <p className="premium-hero__role">{portfolioProfile.role}</p>
+          <p className="premium-hero__intro">{portfolioProfile.summary}</p>
+          <div className="premium-hero__actions">
+            <Link className="premium-button premium-button--primary" href="#projects">
+              View Projects
+              <span className="premium-button__arrow" aria-hidden="true">→</span>
+            </Link>
+            <a
+              className="premium-button premium-button--quiet"
+              href={portfolioProfile.resume}
+              download
+            >
+              Download Resume
+              <span className="premium-button__arrow" aria-hidden="true">↓</span>
+            </a>
           </div>
-          <div className="premium-portrait-card__bottom"><span>BUILDING WITH PURPOSE</span><span>INDIA · 2026</span></div>
+          <div className="premium-hero__socials">
+            <a
+              href={portfolioProfile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="premium-social-link"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.025A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.295 2.747-1.025 2.747-1.025.546 1.378.202 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.203 22 16.447 22 12.021 22 6.484 17.523 2 12 2Z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a
+              href={portfolioProfile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              className="premium-social-link"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href={`mailto:${portfolioProfile.email}`}
+              aria-label="Send email"
+              className="premium-social-link"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>Email</span>
+            </a>
+          </div>
         </div>
-        <div className="premium-portrait-stamp" aria-hidden="true">AI<br />×<br />WEB</div>
+
+        {/* Right: Portrait + 3D sculpture integrated */}
+        <div className="premium-hero__portrait-wrap" aria-label="Profile portrait">
+          {/* 3D Sculpture — positioned behind/beside portrait */}
+          <div className="premium-hero__sculpture" aria-hidden="true">
+            <HeroSculpture3D />
+          </div>
+
+          {/* Portrait card */}
+          <div className="premium-portrait-card">
+            <div className="premium-portrait-card__image">
+              <Image
+                src={portfolioProfile.photo}
+                alt={`${portfolioProfile.name} profile photograph`}
+                fill
+                priority
+                sizes="(max-width: 800px) 80vw, 420px"
+                className="premium-portrait-img"
+              />
+            </div>
+            <div className="premium-portrait-card__footer">
+              <span className="premium-portrait-tag">
+                <span aria-hidden="true">◈</span> FULL STACK & AI
+              </span>
+              <span className="premium-portrait-location">
+                {portfolioProfile.location.toUpperCase()} · {portfolioProfile.year}
+              </span>
+            </div>
+          </div>
+
+          {/* Accent stamp */}
+          <div className="premium-portrait-stamp" aria-hidden="true">
+            AI
+            <br />
+            ×
+            <br />
+            WEB
+          </div>
+        </div>
       </div>
     </section>
   );

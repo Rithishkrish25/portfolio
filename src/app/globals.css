@@ -1,38 +1,50 @@
 @import "tailwindcss";
 @import "../styles/premium-portfolio.css";
 
-/* ─── Design Tokens ─────────────────────────────────────────────────────── */
+/* ─── Design Tokens — Premium Luxury Hybrid Theme ─────────────────────────── */
 :root {
 
-  /* ── Core Palette ──────────────────────────────────────────────────────── */
-  --color-bg:          #FAFAF8;   /* warm ivory white — page background       */
-  --color-bg-subtle:   #F5F4F1;   /* slightly deeper ivory for alt sections   */
-  --color-surface:     #FFFFFF;   /* pure white — cards, navbar, drawer       */
-  --color-border:      #E8E6E1;   /* soft warm neutral — dividers             */
-  --color-border-subtle: #F0EEE9; /* ultra-light separator                    */
-  --color-text:        #1C1C1E;   /* charcoal — primary text                  */
-  --color-text-inverse: #FFFFFF;  /* text on dark/filled surfaces             */
-  --color-muted:       #6B6B6B;   /* secondary text                           */
-  --color-accent:      #1C1C1E;   /* primary CTA — matches charcoal           */
-  --color-accent-fg:   #FFFFFF;   /* text on filled CTA                       */
-  --color-link:        #1C1C1E;
-  --color-hover:       #F7F6F3;   /* hover state background                   */
+  /* ── Core Palette ────────────────────────────────────────────────────────── */
+  --color-bg:               #F5F6F8;   /* soft neutral background              */
+  --color-bg-subtle:        #EDF0F3;   /* elevated / alternating surface       */
+  --color-surface:          #FFFFFF;   /* crisp elevated cards, nav, modals    */
+  --color-surface-elevated: #EDF0F3;   /* soft elevated panels & pills         */
+  --color-border:           rgba(23, 29, 41, 0.08);  /* subtle hairline        */
+  --color-border-subtle:    rgba(23, 29, 41, 0.05);  /* ultra-light rule       */
+  --color-border-strong:    rgba(23, 29, 41, 0.14);  /* emphasized border      */
 
-  /* ── Bronze / Champagne accent ────────────────────────────────────────── */
-  --color-bronze:       #A67C52;  /* muted warm bronze — accent               */
-  --color-bronze-light: #C4A882;  /* champagne — lighter accent               */
-  --color-bronze-fg:    #FAFAF8;  /* text on bronze surfaces                  */
-  --color-bronze-tint:  #F7F0E6;  /* very light bronze tint — subtle bg       */
+  /* ── Dark Surface (for navy sections) ────────────────────────────────────── */
+  --color-dark-surface:     #18263A;   /* dark section background              */
+  --color-dark-border:      rgba(214, 224, 234, 0.12); /* dark section borders */
 
-  /*
-   * WCAG AA compliance:
-   *   #1C1C1E on #FAFAF8 → contrast ≈ 17.5:1 — passes AAA ✅
-   *   #6B6B6B on #FAFAF8 → contrast ≈  5.9:1 — passes AA  ✅
-   */
+  /* ── Typography Colors ───────────────────────────────────────────────────── */
+  --color-text:             #171D29;   /* main text                            */
+  --color-text-secondary:   #667085;   /* secondary readable copy              */
+  --color-text-inverse:     #FFFFFF;   /* text on dark/navy backgrounds        */
+  --color-muted:            #667085;   /* muted captions, indices, labels      */
+  --color-muted-dim:        #8A94A3;   /* dimmed captions                      */
 
-  /* ── Typography ────────────────────────────────────────────────────────── */
-  --font-sans:    "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Inter", system-ui, sans-serif;
+  /* ── Brand Colours ───────────────────────────────────────────────────────── */
+  --color-navy:             #101B2D;   /* Midnight Navy — primary brand        */
+  --color-navy-strong:      #0C1421;   /* deeper navy                          */
+  --color-navy-soft:        rgba(16, 27, 45, 0.08);
+  --color-teal:             #55C6B5;   /* Jade Teal — primary accent           */
+  --color-teal-strong:      #3DB8A3;   /* deeper teal for hover/active         */
+  --color-teal-soft:        rgba(85, 198, 181, 0.10);
+  --color-platinum:         #D6E0EA;   /* Platinum — subtle accent/dividers    */
+  --color-platinum-soft:    rgba(214, 224, 234, 0.15);
+
+  /* ── Semantic Aliases ────────────────────────────────────────────────────── */
+  --color-accent:           #55C6B5;   /* primary interactive accent (teal)    */
+  --color-accent-fg:        #101B2D;   /* text on teal accent                  */
+  --color-accent-hover:     #3DB8A3;   /* teal hover                           */
+  --color-link:             #101B2D;   /* link colour — navy for AA contrast   */
+  --color-hover:            #EDF0F3;   /* hover background                     */
+
+  /* ── Typography ──────────────────────────────────────────────────────────── */
+  --font-sans:    var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
+  --font-mono:    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
   /* Type scale */
   --text-xs:   0.75rem;
@@ -59,47 +71,55 @@
   --leading-normal:  1.5;
   --leading-relaxed: 1.65;
 
-  /* ── Spacing Scale ──────────────────────────────────────────────────────── */
+  /* ── Spacing Scale ───────────────────────────────────────────────────────── */
   --space-xs:      0.5rem;
   --space-sm:      1rem;
   --space-md:      1.5rem;
   --space-lg:      2.5rem;
   --space-xl:      4rem;
   --space-2xl:     6rem;
-  --space-section: 7rem;         /* vertical breathing room between sections */
+  --space-section: clamp(4.25rem, 7.5vw, 7rem); /* responsive section rhythm */
 
-  /* ── Border Radius ──────────────────────────────────────────────────────── */
+  /* ── Border Radius ───────────────────────────────────────────────────────── */
   --radius-sm:   4px;
   --radius-md:   8px;
   --radius-lg:   12px;
   --radius-xl:   16px;
+  --radius-2xl:  24px;
   --radius-full: 9999px;
 
-  /* ── Shadows ────────────────────────────────────────────────────────────── */
-  --shadow-xs:     0 1px 2px 0 rgb(0 0 0 / 0.04);
-  --shadow-sm:     0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04);
-  --shadow-md:     0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.04);
-  --shadow-lg:     0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.04);
-  --shadow-navbar: 0 1px 0 0 var(--color-border);
+  /* ── Shadows ─────────────────────────────────────────────────────────────── */
+  --shadow-xs:     0 1px 2px rgba(16, 27, 45, 0.04);
+  --shadow-sm:     0 2px 10px -2px rgba(16, 27, 45, 0.06), 0 1px 3px rgba(16, 27, 45, 0.04);
+  --shadow-md:     0 14px 34px -8px rgba(16, 27, 45, 0.09), 0 4px 12px -2px rgba(16, 27, 45, 0.04);
+  --shadow-lg:     0 24px 56px -12px rgba(16, 27, 45, 0.12), 0 4px 16px -4px rgba(85, 198, 181, 0.08);
+  --shadow-navbar: 0 1px 0 0 var(--color-border), 0 4px 20px -6px rgba(16, 27, 45, 0.06);
 
-  /* ── Transitions ────────────────────────────────────────────────────────── */
-  --transition-fast:   150ms ease;
-  --transition-base:   200ms ease;
-  --transition-slow:   300ms ease;
-  --transition-slower: 500ms ease;
+  /* ── Transitions ─────────────────────────────────────────────────────────── */
+  --transition-fast:   150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base:   220ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow:   350ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slower: 550ms cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* ── Z-Index Scale ──────────────────────────────────────────────────────── */
+  /* ── Z-Index Scale ───────────────────────────────────────────────────────── */
   --z-navbar: 50;
   --z-drawer: 60;
   --z-modal:  70;
   --z-toast:  80;
 }
 
-/* ─── Tailwind v4 theme wiring ───────────────────────────────────────────── */
+/* ─── Tailwind v4 theme wiring ────────────────────────────────────────────── */
 @theme inline {
   --color-background: var(--color-bg);
   --color-foreground: var(--color-text);
+  --color-surface:    var(--color-surface);
+  --color-navy:       var(--color-navy);
+  --color-teal:       var(--color-teal);
+  --color-platinum:   var(--color-platinum);
+
   --font-sans:        var(--font-sans);
+  --font-display:     var(--font-display);
+  --font-mono:        var(--font-mono);
 
   /* Shadows */
   --shadow-sm: var(--shadow-sm);
@@ -122,8 +142,8 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;           /* prevent horizontal scroll on narrow viewports */
-  scroll-padding-top: 4.5rem;   /* offset fixed navbar on anchor jumps */
+  scroll-padding-top: 5.5rem;   /* 64px navbar + 24px clearance on anchor jumps */
+  color-scheme: light;
 }
 
 body {
@@ -132,6 +152,7 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
+  overflow-x: clip;             /* prevents horizontal scroll without breaking sticky */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -142,21 +163,28 @@ body {
   padding-bottom: var(--space-section);
 }
 
+.font-display {
+  font-family: var(--font-display);
+}
+
 /* Focus ring */
 :focus-visible {
-  outline: 2px solid var(--color-text);
+  outline: 2px solid var(--color-teal);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 /* Selection */
 ::selection {
-  background: var(--color-text);
-  color: var(--color-surface);
+  background: rgba(85, 198, 181, 0.18);
+  color: #171D29;
 }
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .animate-ping,
   .animate-bounce {
     animation: none;
@@ -164,11 +192,6 @@ body {
 }
 
 /* ─── Entrance animation ─────────────────────────────────────────────────── */
-/*
- * Fade-up: sections and cards animate in when they enter the viewport.
- * Uses native CSS — no JS animation library required.
- * Automatically disabled for users who prefer reduced motion.
- */
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -185,27 +208,29 @@ body {
     animation: fade-up 0.5s ease both;
   }
 
-  /* Staggered delay helpers */
   .animation-delay-100 { animation-delay: 100ms; }
   .animation-delay-200 { animation-delay: 200ms; }
   .animation-delay-300 { animation-delay: 300ms; }
   .animation-delay-400 { animation-delay: 400ms; }
 }
 
-/* ─── Card hover elevation ───────────────────────────────────────────────── */
-/*
- * Shared hover lift for project, skill, and experience cards.
- * Uses the existing --shadow-md token and a 2px translate.
- * No layout shift — transform does not affect document flow.
- */
+/* ─── Card hover elevation & spatial surface ─────────────────────────────── */
 .card-hover {
-  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+  transition: border-color var(--transition-base),
+              box-shadow var(--transition-base),
+              transform var(--transition-base);
 }
 
 .card-hover:hover {
-  border-color: var(--color-muted);
+  border-color: rgba(85, 198, 181, 0.28);
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);
+}
+
+.spatial-surface {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -215,78 +240,27 @@ body {
 }
 
 /* ─── Section scroll reveal ──────────────────────────────────────────────── */
-/*
- * Sections start invisible and slide up when the browser paints them.
- * We use animation-timeline: view() — a modern CSS scroll-driven animation.
- * Falls back gracefully in older browsers (content is visible by default
- * because we set animation-fill-mode: both with a 0% keyframe that matches
- * the final state — meaning no content ever stays hidden).
- */
 @keyframes section-reveal {
-  from { opacity: 0; transform: translateY(32px); }
+  from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0);    }
 }
 
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
     .section-reveal {
-      animation: section-reveal 0.7s ease both;
+      animation: section-reveal 0.65s ease both;
       animation-timeline: view();
-      animation-range: entry 0% entry 30%;
+      animation-range: entry 0% entry 22%;
     }
   }
 }
 
-/* Fallback for browsers without scroll-driven animations */
+/* Ensure mobile viewports and browsers without scroll-driven timelines stay legible */
 @supports not (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .section-reveal {
-      animation: fade-up 0.6s ease both;
+      animation: fade-up 0.55s ease both;
     }
-  }
-}
-
-/* ─── 3D Monogram — CSS perspective stage ───────────────────────────────── */
-.monogram-stage {
-  perspective: 1200px;
-  perspective-origin: 48% 38%;
-}
-
-.monogram-cube {
-  transform-style: preserve-3d;
-  transform: rotateX(10deg) rotateY(-15deg);
-  transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .monogram-cube {
-    animation: monogram-float 10s ease-in-out infinite;
-  }
-}
-
-@keyframes monogram-float {
-  0%,  100% { transform: rotateX(10deg)  rotateY(-15deg) translateY(0px);   }
-  25%        { transform: rotateX(6deg)   rotateY(-22deg) translateY(-10px); }
-  50%        { transform: rotateX(13deg)  rotateY(-10deg) translateY(-6px);  }
-  75%        { transform: rotateX(7deg)   rotateY(-20deg) translateY(-12px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .monogram-cube {
-    animation: none;
-    transform: rotateX(10deg) rotateY(-15deg);
-  }
-}
-
-/* ─── Marquee — horizontal scroll ticker ────────────────────────────────── */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .marquee-track {
-    animation: marquee 24s linear infinite;
   }
 }
 
@@ -321,14 +295,11 @@ body {
 }
 
 /* ─── Achievement Atelier — 3D Certificate Gallery ──────────────────────── */
-
-/* Perspective stage for the whole gallery */
 .atelier-stage {
   perspective: 1400px;
   perspective-origin: 50% 40%;
 }
 
-/* Each certificate frame */
 .cert-frame {
   transform-style: preserve-3d;
   transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1),
@@ -336,14 +307,12 @@ body {
   will-change: transform;
 }
 
-/* Tilt on mouse move — applied via JS inline style, this ensures smooth reset */
 .cert-frame:focus-visible {
-  outline: 2px solid #A67C52;
+  outline: 2px solid var(--color-teal);
   outline-offset: 4px;
   border-radius: 12px;
 }
 
-/* Shimmer on the metallic frame border */
 @keyframes frame-shimmer {
   0%   { background-position: -200% center; }
   100% { background-position: 200% center;  }
@@ -353,21 +322,18 @@ body {
   .cert-frame-shimmer {
     background: linear-gradient(
       90deg,
-      #C4A882 0%,
-      #E8D5B0 20%,
-      #A67C52 40%,
-      #E8D5B0 60%,
-      #C4A882 80%,
-      #A67C52 100%
+      var(--color-navy) 0%,
+      var(--color-teal) 50%,
+      var(--color-platinum) 100%
     );
     background-size: 200% auto;
-    animation: frame-shimmer 4s linear infinite;
+    animation: frame-shimmer 5s linear infinite;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cert-frame-shimmer {
-    background: linear-gradient(135deg, #C4A882, #A67C52);
+    background: linear-gradient(135deg, var(--color-navy), var(--color-teal));
   }
 }
 
