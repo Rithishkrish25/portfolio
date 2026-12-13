@@ -18,6 +18,53 @@ export interface CaseStudy {
 
 export const CASE_STUDIES: readonly CaseStudy[] = [
   {
+    slug: "warrantyos",
+    accent: "#14B8A6",
+    problem:
+      "After an appliance is sold, its life is scattered across paper bills, dealer registers, call-centre notes and service-centre job cards. Customers cannot prove warranty or track a repair, brands cannot validate claims instantly, duplicate claims slip through, and nobody sees which models fail most or what service really costs. WarrantyOS puts the complete life of a product behind one QR code on the appliance itself.",
+    built: [
+      "A customer QR service pass: scan to activate warranty with bill upload, see bill and expiry date, raise a claim with photos and preferred time, track the technician, view service history and renew AMC — no app install needed.",
+      "Role-based workspaces for five roles — brand admin, dealer, service centre manager, technician and QR-link customer — with access enforced on the server, so each role only sees its own products, jobs and payouts.",
+      "A claim workflow state machine (New → Verified → Assigned → Technician On The Way → Diagnosis → Waiting For Part → Repaired → Quality Check → Closed) with duplicate-claim prevention and customer OTP or signature confirmation at closure.",
+      "Smart technician assignment scored on pincode, skill, availability and current workload, with the reasons shown; a mobile-first technician job view with navigation, diagnosis, spare-part selection and service photos.",
+      "An admin command centre and analytics: active warranties, open claims, SLA breaches, AMC renewals, claim cost, failure rate by model, repeat repairs, resolution time and service-centre payout calculation.",
+      "A realistic interactive 3D appliance viewer (React Three Fiber) with service-part hotspots and exploded view on the landing and product pages, plus notification and audit logs for every important action.",
+    ],
+    howItWorks: [
+      {
+        title: "Scan the product QR",
+        detail:
+          "The customer scans the QR sticker on the fridge, washing machine, AC or TV and confirms purchase details with a bill upload. Warranty start and expiry are calculated automatically.",
+      },
+      {
+        title: "Raise a claim from the same link",
+        detail:
+          "Issue category, description, photos, preferred time and address are captured in one form. A second open claim for the same product and issue is detected and blocked.",
+      },
+      {
+        title: "Brand verifies, system assigns",
+        detail:
+          "Warranty is validated instantly by serial number or QR. The claim moves through a server-enforced workflow, and technicians are ranked by pincode, skill, availability and workload.",
+      },
+      {
+        title: "Repair, OTP closure, payout",
+        detail:
+          "The technician works from a mobile job view — diagnosis, spare parts with stock decrement, service photos — and closes with customer OTP or signature. The service-centre payout is calculated automatically.",
+      },
+      {
+        title: "Analyse failures and costs",
+        detail:
+          "Analytics surface failure rate by model, repeat repairs, SLA performance, claim cost and AMC conversion, so the brand can act on patterns instead of individual complaints.",
+      },
+    ],
+    status:
+      "Live demo available with one-click demo logins for every role on the login page, and a public customer QR demo at warrantyos-two.vercel.app/w/avr_demo_fridge_2026. Built with Next.js 16, React 19 and TypeScript; data lives in permanent PostgreSQL (Neon) via Drizzle ORM. Covered by 13 Vitest unit tests and 5 Playwright end-to-end tests.",
+    limitations: [
+      "Demo uses a fictional brand (Aurevia Appliances) with realistic Tamil Nadu seed data — there are no real customers or revenue behind it yet.",
+      "AMC payment is Razorpay test mode and WhatsApp/SMS/email are simulated events in a notification log; real providers need production keys and accounts.",
+    ],
+  },
+  {
     slug: "edugen-ai",
     accent: "#55C6B5",
     problem:

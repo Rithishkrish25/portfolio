@@ -24,7 +24,7 @@ const ROTATING_ROLES = [
 
 const HERO_STATS = [
   { value: 4, decimals: 0, label: "Internships" },
-  { value: 5, decimals: 0, label: "Projects built" },
+  { value: 6, decimals: 0, label: "Projects built" },
   { value: 8.2, decimals: 1, label: "CGPA / 10" },
   { value: 27, decimals: 0, label: "NCAT All India Rank" },
 ] as const;

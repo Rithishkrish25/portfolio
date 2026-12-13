@@ -18,6 +18,7 @@ function projectStatus(project: ProjectItem): string {
 
 
 const PROJECT_ACCENTS: Record<string, string> = {
+  warrantyos: "#14B8A6",
   "edugen-ai": "#55C6B5",
   "mill-recruitment-ai": "#D4A96A",
   "real-estate-matcher": "#818CF8",
@@ -29,6 +30,22 @@ function ProjectMotif({ project, accent }: { project: ProjectItem; accent: strin
   const soft = "rgba(214,224,234,0.55)";
   const faint = "rgba(214,224,234,0.22)";
   switch (project.id) {
+    case "warrantyos":
+      return (
+        <svg viewBox="0 0 320 180" className="h-full w-full" aria-hidden="true" focusable="false">
+          <rect x="52" y="22" width="96" height="96" rx="12" fill="rgba(255,255,255,0.06)" stroke={faint} />
+          {[[66,36],[110,36],[66,80]].map(([x,y]) => (
+            <g key={`${x}-${y}`}>
+              <rect x={x} y={y} width="24" height="24" rx="5" fill="none" stroke={accent} strokeWidth="4" />
+              <rect x={x+7} y={y+7} width="10" height="10" rx="2" fill={accent} />
+            </g>
+          ))}
+          <path d="M110 84h10v10h-10zM128 96h10v10h-10zM110 104h8v8h-8z" fill={soft} />
+          <path d="M168 46h92M168 70h64M168 94h80" stroke={soft} strokeWidth="8" strokeLinecap="round" />
+          <rect x="52" y="136" width="208" height="10" rx="5" fill={faint} />
+          <rect x="52" y="136" width="142" height="10" rx="5" fill={accent} />
+        </svg>
+      );
     case "edugen-ai":
       return (
         <svg viewBox="0 0 320 180" className="h-full w-full" aria-hidden="true" focusable="false">

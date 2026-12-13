@@ -7,7 +7,7 @@ export const portfolioProfile = {
   subtitle: "Software Developer & AI Engineer",
   degreeShort: "B.Tech AI & Data Science",
   summary:
-    "Building full-stack web apps and AI-powered tools — from a generative AI academic platform to a natural language property search engine.",
+    "Building full-stack web apps and AI-powered tools — from a QR-based warranty and after-sales platform to a generative AI academic platform.",
   aboutLead:
     "I’m Rithish Krishna A, a B.Tech Artificial Intelligence and Data Science student at Ramco Institute of Technology.",
   aboutBio: [
@@ -121,8 +121,30 @@ export interface ProjectItem {
 
 export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
   {
-    id: "edugen-ai",
+    id: "warrantyos",
     index: "01",
+    name: "WarrantyOS",
+    tagline: "One QR code. The complete life of every product.",
+    description:
+      "A QR-based warranty and after-sales platform for appliance brands, dealers, service centres, technicians and customers. Scanning a product QR activates the warranty, shows bill and expiry, raises and tracks service claims, and renews AMC — while the brand validates warranty, prevents duplicate claims, assigns technicians and analyses model-wise failures.",
+    category: "Full Stack · After-Sales SaaS",
+    techs: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "React Three Fiber",
+    ],
+    github: "https://github.com/Rithishkrish25/WarrantyOS",
+    demo: "https://warrantyos-two.vercel.app",
+    screenshot: "/images/projects/warrantyos.svg",
+    featured: true,
+  },
+  {
+    id: "edugen-ai",
+    index: "02",
     name: "EduGen AI",
     tagline: "Academic content generation powered by AI.",
     description:
@@ -140,11 +162,10 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
     github: "https://github.com/Rithishkrish25/EduGen-AI",
     demo: "https://edu-gen-ai-cyan.vercel.app",
     screenshot: "/images/projects/edugen.svg",
-    featured: true,
   },
   {
     id: "mill-recruitment-ai",
-    index: "02",
+    index: "03",
     name: "Mill Recruitment AI",
     tagline: "Automated hiring for manufacturing.",
     description:
@@ -164,7 +185,7 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: "real-estate-matcher",
-    index: "03",
+    index: "04",
     name: "RealEstateMatcher",
     tagline: "Natural language property search.",
     description:
@@ -175,7 +196,7 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: "toyverse-3d",
-    index: "04",
+    index: "05",
     name: "Toyverse 3D",
     tagline: "Interactive 3D vehicles in the browser.",
     description:
@@ -188,7 +209,7 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: "margin-leak",
-    index: "05",
+    index: "06",
     name: "MarginLeak",
     tagline: "E-commerce revenue leakage analytics.",
     description:
