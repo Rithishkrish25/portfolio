@@ -1,483 +1,385 @@
-import { ArrowUpRight, GitBranch, Construction } from "lucide-react";
+"use client";
 
-/* ─── Types ─────────────────────────────────────────────────────────────── */
-interface Project {
-  id: string;
-  index: string;
-  name: string;
-  tagline: string;
-  description: string;
-  category: string;
-  techs: readonly string[];
-  github?: string;
-  demo?: string;
-  inProgress?: boolean;
+import { useRef, useState, type PointerEvent } from "react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, GitBranch } from "lucide-react";
+import { PORTFOLIO_PROJECTS, type ProjectItem } from "@/data/portfolio-content";
+import Reveal from "@/components/Reveal";
+
+const FOCUS_RING =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#101B2D] focus-visible:ring-offset-2 focus-visible:ring-offset-white";
+
+function projectStatus(project: ProjectItem): string {
+  if (project.inProgress) return "In progress";
+  if (project.featured) return "Featured project";
+  if (project.demo) return "Live demo available";
+  return "Source code available";
 }
 
-/* ─── Data ──────────────────────────────────────────────────────────────── */
-const FEATURED: Project = {
-  id: "edugen-ai",
-  index: "01",
-  name: "EduGen AI",
-  tagline: "Academic content generation powered by AI.",
-  description:
-    "An AI-powered platform for generating academic content — including notes, question banks, quizzes, and question papers — designed for college students and faculty. Built as a full-stack application with a generative AI backend.",
-  category: "Full Stack · Generative AI",
-  techs: ["Next.js", "TypeScript", "Tailwind CSS", "Express.js", "PostgreSQL", "Gemini API", "Ollama"],
-  github: "https://github.com/Rithishkrish25/EduGen-AI",
-  demo: "https://edu-gen-ai-cyan.vercel.app",
+
+const PROJECT_ACCENTS: Record<string, string> = {
+  "edugen-ai": "#55C6B5",
+  "mill-recruitment-ai": "#D4A96A",
+  "real-estate-matcher": "#818CF8",
+  "toyverse-3d": "#FB923C",
+  "margin-leak": "#34D399",
 };
 
-const PROJECTS: Project[] = [
-  {
-    id: "mill-recruitment-ai",
-    index: "02",
-    name: "Mill Recruitment AI",
-    tagline: "Automated hiring for manufacturing.",
-    description:
-      "A recruitment automation platform built for mill and manufacturing environments. Handles candidate management, structured interview rounds, and includes Tamil text-to-speech integration for regional accessibility.",
-    category: "Full Stack · AI",
-    techs: ["React", "TypeScript", "Vite", "Express.js", "PostgreSQL", "Tamil TTS"],
-    github: "https://github.com/Rithishkrish25/Mill-Recruitment-AI",
-    demo: "https://mill-recruitment-ai.vercel.app",
-  },
-  {
-    id: "real-estate-matcher",
-    index: "03",
-    name: "RealEstateMatcher",
-    tagline: "Natural language property search.",
-    description:
-      "An AI-powered property recommendation system that accepts natural language queries and returns matching listings from a CSV-based dataset. Uses a LangGraph workflow and ChromaDB vector store.",
-    category: "AI · Machine Learning",
-    techs: ["Python", "LangGraph", "ChromaDB", "Gemini API", "Pandas"],
-    github: "https://github.com/Rithishkrish25/RealEstateMatcher",
-  },
-  {
-    id: "toyverse-3d",
-    index: "04",
-    name: "Toyverse 3D",
-    tagline: "Interactive 3D vehicles in the browser.",
-    description:
-      "An interactive 3D experience built in the browser using React Three Fiber and Three.js. Renders and animates toy vehicles in a real-time 3D environment with gameplay mechanics.",
-    category: "Full Stack · 3D",
-    techs: ["React", "TypeScript", "Three.js", "React Three Fiber", "Vite"],
-    github: "https://github.com/Rithishkrish25/Toyverse-3D",
-    demo: "https://toyverse-rho.vercel.app",
-  },
-  {
-    id: "margin-leak",
-    index: "05",
-    name: "MarginLeak",
-    tagline: "E-commerce revenue leakage analytics.",
-    description:
-      "A data analytics project focused on identifying revenue leakage and delivery failures in e-commerce operations. Currently in development — no results or dashboards available yet.",
-    category: "Data Analytics",
-    techs: ["Python", "Pandas", "SQL", "Data Analysis"],
-    inProgress: true,
-  },
-];
-
-/* ─── Typographic preview panels (no fake screenshots) ──────────────────── */
-function EduGenPreview() {
-  return (
-    <div
-      className="relative w-full h-full overflow-hidden flex flex-col justify-between p-8"
-      style={{ background: "linear-gradient(135deg, #1C1C1E 0%, #2D2A26 100%)" }}
-      aria-hidden="true"
-    >
-      {/* Faint grid */}
-      <div
-        className="absolute inset-0 opacity-[0.06]"
-        style={{
-          backgroundImage: "linear-gradient(#C4A882 1px,transparent 1px),linear-gradient(90deg,#C4A882 1px,transparent 1px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-      {/* Top badge */}
-      <div className="relative flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-emerald-400" />
-        <span className="text-xs font-medium text-white/60 tracking-widest uppercase">Live</span>
-      </div>
-      {/* Centre typographic composition */}
-      <div className="relative text-center py-4">
-        <p className="text-xs font-semibold tracking-[0.3em] uppercase mb-3" style={{ color: "#C4A882" }}>
-          Generate
-        </p>
-        <div className="space-y-1">
-          {["Notes", "Quizzes", "Q-Banks", "Papers"].map((item, i) => (
-            <div
-              key={item}
-              className="text-white font-bold tracking-tight leading-none"
-              style={{ fontSize: `${2.2 - i * 0.3}rem`, opacity: 1 - i * 0.15 }}
-            >
-              {item}
-            </div>
+function ProjectMotif({ project, accent }: { project: ProjectItem; accent: string }) {
+  const soft = "rgba(214,224,234,0.55)";
+  const faint = "rgba(214,224,234,0.22)";
+  switch (project.id) {
+    case "edugen-ai":
+      return (
+        <svg viewBox="0 0 320 180" className="h-full w-full" aria-hidden="true" focusable="false">
+          <rect x="86" y="18" width="148" height="144" rx="10" fill="rgba(255,255,255,0.06)" stroke={faint} />
+          <rect x="104" y="38" width="82" height="10" rx="5" fill={accent} />
+          <rect x="104" y="60" width="112" height="6" rx="3" fill={soft} />
+          <rect x="104" y="74" width="98" height="6" rx="3" fill={faint} />
+          <rect x="104" y="88" width="106" height="6" rx="3" fill={faint} />
+          <circle cx="110" cy="116" r="7" fill="none" stroke={accent} strokeWidth="3" />
+          <path d="M106 116l3 3 6-6" fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round" />
+          <rect x="126" y="112" width="72" height="7" rx="3.5" fill={soft} />
+          <circle cx="110" cy="140" r="7" fill="none" stroke={faint} strokeWidth="3" />
+          <rect x="126" y="136" width="56" height="7" rx="3.5" fill={faint} />
+        </svg>
+      );
+    case "mill-recruitment-ai":
+      return (
+        <svg viewBox="0 0 320 180" className="h-full w-full" aria-hidden="true" focusable="false">
+          {[36, 128, 220].map((x, col) => (
+            <g key={x}>
+              <rect x={x} y="24" width="72" height="132" rx="10" fill="rgba(255,255,255,0.05)" stroke={faint} />
+              <rect x={x + 12} y="38" width="34" height="7" rx="3.5" fill={col === 1 ? accent : soft} />
+              {[58, 96].map((y, row) => (
+                <g key={y}>
+                  <rect x={x + 10} y={y} width="52" height="30" rx="7" fill="rgba(255,255,255,0.07)" />
+                  <circle cx={x + 22} cy={y + 15} r="6" fill={row === 0 && col === 1 ? accent : faint} />
+                  <rect x={x + 33} y={y + 9} width="22" height="5" rx="2.5" fill={soft} />
+                  <rect x={x + 33} y={y + 18} width="16" height="5" rx="2.5" fill={faint} />
+                </g>
+              ))}
+            </g>
           ))}
-        </div>
-        <div className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/5">
-          <span className="text-xs text-white/70 font-medium">Powered by Gemini · Ollama</span>
-        </div>
-      </div>
-      {/* Bottom tech strip */}
-      <div className="relative flex flex-wrap gap-2 justify-center">
-        {["Next.js", "PostgreSQL", "Express.js"].map((t) => (
-          <span key={t} className="text-[10px] font-medium px-2.5 py-1 rounded border border-white/15 text-white/50">
-            {t}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
+          <path d="M108 90h16M200 90h16" stroke={accent} strokeWidth="3" strokeLinecap="round" strokeDasharray="1 7" />
+        </svg>
+      );
+    case "real-estate-matcher":
+      return (
+        <svg viewBox="0 0 320 180" className="h-full w-full" aria-hidden="true" focusable="false">
+          <rect x="42" y="26" width="236" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke={faint} />
+          <circle cx="66" cy="43" r="8" fill="none" stroke={accent} strokeWidth="3" />
+          <path d="M72 49l7 7" stroke={accent} strokeWidth="3" strokeLinecap="round" />
+          <rect x="90" y="39" width="128" height="8" rx="4" fill={soft} />
+          {[42, 128, 214].map((x, i) => (
+            <g key={x}>
+              <rect x={x} y="78" width="72" height="78" rx="10" fill="rgba(255,255,255,0.05)" stroke={faint} />
+              <path d={`M${x + 14} 112l22-18 22 18`} fill="none" stroke={i === 1 ? accent : soft} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+              <rect x={x + 22} y="112" width="28" height="22" rx="3" fill="none" stroke={i === 1 ? accent : faint} strokeWidth="3" />
+              <rect x={x + 14} y="142" width="44" height="6" rx="3" fill={faint} />
+            </g>
+          ))}
+        </svg>
+      );
+    case "toyverse-3d":
+      return (
+        <svg viewBox="0 0 320 180" className="h-full w-full" aria-hidden="true" focusable="false">
+          <path d="M0 156 L118 104 H202 L320 156 V180 H0 Z" fill="rgba(255,255,255,0.06)" />
+          <path d="M160 108v12M160 130v14M160 154v16" stroke={accent} strokeWidth="5" strokeLinecap="round" strokeDasharray="2 10" />
+          <g>
+            <path d="M92 104c8-20 26-30 50-32h38c24 2 42 12 50 32l10 4c6 3 8 8 8 14v10H74v-10c0-6 3-11 9-14z" fill={accent} opacity="0.92" />
+            <path d="M112 100c7-13 20-20 36-21h26c16 1 29 8 36 21z" fill="#101B2D" opacity="0.75" />
+            <rect x="70" y="122" width="182" height="16" rx="8" fill="#101B2D" opacity="0.55" />
+            <circle cx="108" cy="140" r="16" fill="#101B2D" />
+            <circle cx="108" cy="140" r="7" fill={soft} />
+            <circle cx="214" cy="140" r="16" fill="#101B2D" />
+            <circle cx="214" cy="140" r="7" fill={soft} />
+          </g>
+          <circle cx="56" cy="42" r="4" fill={accent} />
+          <circle cx="268" cy="34" r="5" fill={soft} />
+          <circle cx="292" cy="66" r="3" fill={accent} />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 320 180" className="h-full w-full" aria-hidden="true" focusable="false">
+          <path d="M48 24v124h228" fill="none" stroke={faint} strokeWidth="3" strokeLinecap="round" />
+          {[
+            { x: 72, h: 52 },
+            { x: 118, h: 84 },
+            { x: 164, h: 64 },
+            { x: 210, h: 108 },
+          ].map((bar, i) => (
+            <rect key={bar.x} x={bar.x} y={148 - bar.h} width="30" height={bar.h} rx="6" fill={i === 3 ? accent : faint} />
+          ))}
+          <path d="M78 92l48-26 44 14 58-38" fill="none" stroke={accent} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="228" cy="42" r="6" fill={accent} />
+        </svg>
+      );
+  }
 }
 
-function ProjectPreview({ name, index, category, inProgress }: {
-  name: string; index: string; category: string; inProgress?: boolean;
-}) {
+function ProjectVisual({ project }: { project: ProjectItem }) {
+  const accent = PROJECT_ACCENTS[project.id] ?? "#55C6B5";
+  const address = project.demo
+    ? project.demo.replace("https://", "")
+    : project.category;
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [screenshotFailed, setScreenshotFailed] = useState(false);
+  const showScreenshot = Boolean(project.screenshot) && !screenshotFailed;
+
+  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
+    const frame = frameRef.current;
+    if (!frame) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(hover: none)").matches
+    ) {
+      return;
+    }
+    const rect = frame.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    frame.style.setProperty("--rx", `${(-py * 7).toFixed(2)}deg`);
+    frame.style.setProperty("--ry", `${(px * 7).toFixed(2)}deg`);
+    frame.style.setProperty("--mx", `${((px + 0.5) * 100).toFixed(1)}%`);
+    frame.style.setProperty("--my", `${((py + 0.5) * 100).toFixed(1)}%`);
+    frame.style.setProperty("--shift-x", `${(px * -10).toFixed(1)}px`);
+    frame.style.setProperty("--shift-y", `${(py * -8).toFixed(1)}px`);
+  }
+
+  function handlePointerLeave() {
+    const frame = frameRef.current;
+    if (!frame) return;
+    frame.style.setProperty("--rx", "0deg");
+    frame.style.setProperty("--ry", "0deg");
+    frame.style.setProperty("--shift-x", "0px");
+    frame.style.setProperty("--shift-y", "0px");
+  }
+
   return (
-    <div
-      className="relative w-full h-full overflow-hidden flex flex-col items-center justify-center"
-      style={{ background: "linear-gradient(145deg, #F7F0E6 0%, #EDE8DF 100%)" }}
-      aria-hidden="true"
-    >
-      {/* Faint diagonal lines */}
+    <div className="project-visual-scene">
       <div
-        className="absolute inset-0 opacity-[0.12]"
-        style={{
-          backgroundImage: "repeating-linear-gradient(45deg, #A67C52 0, #A67C52 1px, transparent 0, transparent 50%)",
-          backgroundSize: "14px 14px",
-        }}
-      />
-      {/* Large index number */}
-      <span
-        className="absolute top-4 left-5 text-[4.5rem] font-black leading-none select-none"
-        style={{ color: "#A67C52", opacity: 0.12 }}
+        ref={frameRef}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        className="project-visual-3d"
       >
-        {index}
-      </span>
-      {/* Project name */}
-      <div className="relative text-center px-4">
-        <p
-          className="text-[10px] font-semibold tracking-[0.3em] uppercase mb-3"
-          style={{ color: "#A67C52" }}
-        >
-          {category.split("·")[0].trim()}
-        </p>
-        <p
-          className="font-black tracking-tighter leading-none"
-          style={{ fontSize: "clamp(1.4rem,4vw,2rem)", color: "#1C1C1E" }}
-        >
-          {name}
-        </p>
-      </div>
-      {/* In progress badge */}
-      {inProgress && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#A67C52]/30 bg-white/60">
-          <Construction size={10} className="text-[#A67C52]" />
-          <span className="text-[10px] font-semibold uppercase tracking-wide text-[#A67C52]">In Progress</span>
+        <div className="project-visual-clip overflow-hidden rounded-2xl border border-[#101B2D]/15 bg-[#101B2D]">
+          <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3" aria-hidden="true">
+            <span className="flex gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+              <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+              <span className="h-2.5 w-2.5 rounded-full" style={{ background: accent }} />
+            </span>
+            <span className="min-w-0 truncate rounded-md bg-white/[0.07] mr-14 px-2.5 py-1 font-mono text-[11px] text-[#D6E0EA]">
+              {address}
+            </span>
+          </div>
+          {showScreenshot ? (
+            <div className="aspect-[16/9] w-full overflow-hidden bg-[#101B2D]">
+              {/* Plain img: local SVG screenshot with onError motif fallback. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={project.screenshot}
+                alt={`${project.name} live application screenshot`}
+                loading="lazy"
+                onError={() => setScreenshotFailed(true)}
+                className="project-visual-shot h-full w-full object-cover object-top"
+              />
+            </div>
+          ) : (
+            <div
+              role="img"
+              aria-label={`${project.name} — ${project.tagline} (${project.category})`}
+              className="aspect-[16/9] w-full p-3 sm:p-4"
+              style={{
+                background: `radial-gradient(ellipse 90% 90% at 50% 0%, ${accent}26 0%, transparent 65%), #101B2D`,
+              }}
+            >
+              <div className="project-visual-shot h-full w-full" aria-hidden="true">
+                <ProjectMotif project={project} accent={accent} />
+              </div>
+            </div>
+          )}
+          <div className="border-t border-white/10 px-4 py-3.5" aria-hidden="true">
+            <p className="truncate font-display text-sm font-bold tracking-tight text-white">
+              {project.name}
+            </p>
+            <p className="mt-0.5 truncate text-xs text-[#D6E0EA]">
+              {project.tagline}
+            </p>
+          </div>
         </div>
-      )}
-    </div>
-  );
-}
-
-/* ─── Shared link buttons ───────────────────────────────────────────────── */
-function ProjectLinks({ name, github, demo }: { name: string; github?: string; demo?: string }) {
-  return (
-    <div className="flex items-center gap-2.5">
-      {github && (
-        <a
-          href={github}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${name} GitHub repository`}
-          className="inline-flex items-center gap-1.5 h-8 px-3 rounded border border-[var(--color-border)] text-xs font-medium text-[var(--color-muted)] hover:text-[var(--color-text)] hover:border-[var(--color-muted)] transition-colors duration-200"
-        >
-          <GitBranch size={13} aria-hidden="true" />
-          Code
-        </a>
-      )}
-      {demo && (
-        <a
-          href={demo}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${name} live demo`}
-          className="inline-flex items-center gap-1.5 h-8 px-3 rounded text-xs font-semibold transition-all duration-200 hover:gap-2.5"
-          style={{ border: "1px solid #A67C52", color: "#A67C52" }}
-        >
-          <ArrowUpRight size={13} aria-hidden="true" />
-          Live Demo
-        </a>
-      )}
-      {/* No-demo label — only shown when there is a GitHub repo but no live demo */}
-      {github && !demo && (
-        <span className="text-[11px] text-[var(--color-muted)] opacity-60 italic">
-          No live demo
+        <div className="project-visual-sheen" aria-hidden="true" />
+        <span className="project-visual-chip" aria-hidden="true">
+          <span
+            className="h-1.5 w-1.5 rounded-full"
+            style={{ background: accent }}
+          />
+          {project.demo ? "Live" : project.inProgress ? "In progress" : "Source"}
         </span>
+      </div>
+    </div>
+  );
+}
+
+function ProjectLinks({ project }: { project: ProjectItem }) {
+  return (
+    <div className="mt-7 flex flex-wrap items-center gap-3">
+      <Link
+        href={`/projects/${project.id}`}
+        aria-label={`Read the ${project.name} case study`}
+        className={`inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#0F766E]/40 bg-[#0F766E]/[0.06] px-4 text-sm font-semibold text-[#0F766E] transition-colors duration-200 hover:border-[#0F766E] hover:bg-[#0F766E] hover:text-white motion-reduce:transition-none ${FOCUS_RING}`}
+      >
+        Read case study
+        <ArrowRight size={14} aria-hidden="true" />
+      </Link>
+      {project.demo && (
+        <a
+          href={project.demo}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.name} live demo`}
+          className={`inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#101B2D] px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#0F766E] motion-reduce:transition-none ${FOCUS_RING}`}
+        >
+          Live demo
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      )}
+      {project.github && (
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.name} source code on GitHub`}
+          className={`inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#101B2D]/20 bg-white px-4 text-sm font-semibold text-[#101B2D] transition-colors duration-200 hover:border-[#101B2D]/50 hover:bg-[#F5F6F8] motion-reduce:transition-none ${FOCUS_RING}`}
+        >
+          <GitBranch size={14} aria-hidden="true" />
+          Source code
+        </a>
       )}
     </div>
   );
 }
 
-/* ─── Component ─────────────────────────────────────────────────────────── */
 export default function Projects() {
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="section-reveal bg-[var(--color-bg-subtle)] px-6 md:px-8 py-[var(--space-section)]"
+      className="section-reveal border-b border-[#D6E0EA]/60 bg-white px-5 py-[var(--space-section)] sm:px-8"
     >
-      <div className="max-w-6xl mx-auto">
-
-        {/* Section header */}
-        <div className="flex items-end justify-between mb-16">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[var(--color-muted)] mb-4">
-              Selected Work
+      <div className="mx-auto w-full max-w-[1280px]">
+        <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-16">
+          {/* ── Heading ───────────────────────────────────────────────── */}
+          <Reveal className="lg:col-span-7">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#101B2D]">
+              <span
+                className="h-[2px] w-8 shrink-0 bg-[#55C6B5]"
+                aria-hidden="true"
+              />
+              03 — Selected Work
             </p>
-            <h2 id="projects-heading" className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--color-text)] leading-[1.1] max-w-2xl">
+            <h2
+              id="projects-heading"
+              className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#101B2D] sm:text-5xl lg:text-[3.9rem]"
+            >
               Things I&rsquo;ve{" "}
-              <span className="text-[var(--color-muted)] font-light">
-                built<span style={{ color: "#A67C52" }}>.</span>
-              </span>
+              <span className="font-normal text-[#667085]">built</span>
+              <span className="text-[#0F766E]">.</span>
             </h2>
-          </div>
-          <span
-            className="hidden md:block text-[6rem] font-black leading-none select-none tracking-tighter"
-            style={{ color: "var(--color-border)", opacity: 0.6 }}
-            aria-hidden="true"
-          >
-            05
-          </span>
+          </Reveal>
+
+          {/* ── Introduction ──────────────────────────────────────────── */}
+          <Reveal delay={120} className="lg:col-span-5 lg:self-end">
+          <p className="max-w-[46ch] text-base leading-relaxed text-[#667085] sm:text-lg">
+            Spanning full-stack development, AI, data analytics and
+            interactive 3D — with source code and live demos linked where
+            available.
+          </p>
+          </Reveal>
         </div>
 
-        {/* ── FEATURED: EduGen AI ─────────────────────────────────────── */}
-        <article className="group relative mb-6 rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-muted)] transition-all duration-300 hover:shadow-[0_8px_32px_rgba(166,124,82,0.1)]">
-          {/* Bronze hover accent */}
-          <div
-            className="absolute top-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            style={{ background: "linear-gradient(90deg,#A67C52,#C4A882,transparent)" }}
-            aria-hidden="true"
-          />
+        {/* ── Case-study rows ─────────────────────────────────────────── */}
+        <div className="mt-14 divide-y divide-[#D6E0EA]/80 border-y border-[#D6E0EA]">
+          {PORTFOLIO_PROJECTS.map((project, projectIndex) => {
+            const headingId = `${project.id}-heading`;
+            return (
+              <Reveal key={project.id} delay={Math.min(projectIndex * 60, 180)}>
+              <article
+                key={project.id}
+                aria-labelledby={headingId}
+                className="group grid grid-cols-1 gap-y-5 py-10 transition-transform duration-300 ease-out motion-safe:hover:translate-x-1 motion-reduce:transition-none md:grid-cols-12 md:gap-x-10 lg:gap-x-16"
+              >
+                {/* ── Meta rail ─────────────────────────────────────── */}
+                <div className="md:col-span-12 lg:order-1 lg:col-span-3">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 lg:flex-col lg:flex-wrap lg:items-start lg:gap-x-0 lg:gap-y-3">
+                    <p className="project-outline-index" aria-hidden="true">
+                      {project.index}
+                    </p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#667085]">
+                      {project.category}
+                    </p>
+                    <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0F766E]">
+                      <span
+                        className="h-[5px] w-[5px] shrink-0 rotate-45 bg-[#55C6B5]"
+                        aria-hidden="true"
+                      />
+                      {projectStatus(project)}
+                    </p>
+                  </div>
+                </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2">
-            {/* Left — text */}
-            <div className="p-8 md:p-10 flex flex-col justify-between gap-8">
-              <div>
-                <div className="flex items-center gap-3 mb-6">
-                  <span
-                    className="text-[3.5rem] font-black leading-none select-none"
-                    style={{ color: "var(--color-border)" }}
-                    aria-hidden="true"
+                {/* ── Visual panel ──────────────────────────────────── */}
+                <div className="min-w-0 md:col-span-12 lg:order-3 lg:col-span-4">
+                  <ProjectVisual project={project} />
+                </div>
+
+                {/* ── Case study ────────────────────────────────────── */}
+                <div className="min-w-0 md:col-span-12 lg:order-2 lg:col-span-5">
+                  <h3
+                    id={headingId}
+                    className={`font-display font-bold leading-tight tracking-tight text-[#101B2D] ${
+                      project.featured
+                        ? "text-3xl sm:text-4xl"
+                        : "text-2xl sm:text-3xl"
+                    }`}
                   >
-                    01
-                  </span>
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-[0.25em] uppercase" style={{ color: "#A67C52" }}>
-                      Featured Project
-                    </p>
-                    <p className="text-xs text-[var(--color-muted)]">{FEATURED.category}</p>
-                  </div>
-                </div>
+                    <span className="project-title-sweep">{project.name}</span>
+                  </h3>
+                  <p className="mt-2 text-base font-medium leading-relaxed text-[#0F766E] sm:text-lg">
+                    {project.tagline}
+                  </p>
+                  <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-[#667085]">
+                    {project.description}
+                  </p>
 
-                <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-text)] leading-tight mb-3">
-                  {FEATURED.name}
-                </h3>
-                <p className="text-base font-light text-[var(--color-muted)] mb-5 leading-relaxed">
-                  {FEATURED.tagline}
-                </p>
-                <p className="text-sm text-[var(--color-muted)] leading-relaxed mb-6 opacity-85">
-                  {FEATURED.description}
-                </p>
-
-                <ul className="flex flex-wrap gap-2 mb-8" role="list" aria-label="EduGen AI technologies">
-                  {FEATURED.techs.map((t) => (
-                    <li key={t}>
-                      <span className="inline-block px-2.5 py-1 rounded border border-[var(--color-border)] text-xs font-medium text-[var(--color-muted)] bg-[var(--color-bg-subtle)] leading-none">
-                        {t}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <ProjectLinks name={FEATURED.name} github={FEATURED.github} demo={FEATURED.demo} />
-              </div>
-            </div>
-
-            {/* Right — typographic preview */}
-            <div className="relative min-h-[280px] lg:min-h-0 overflow-hidden">
-              <EduGenPreview />
-            </div>
-          </div>
-        </article>
-
-        {/* ── REMAINING PROJECTS — asymmetric editorial grid ──────────── */}
-        {/*
-          Layout:
-          Row 1: Mill Recruitment AI (wide, 2/3) | RealEstateMatcher (narrow, 1/3)
-          Row 2: Toyverse 3D (narrow, 1/3)       | MarginLeak (wide, 2/3)
-        */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-
-          {/* Mill Recruitment AI — wide card */}
-          {(() => {
-            const p = PROJECTS[0];
-            return (
-              <article
-                key={p.id}
-                className="group md:col-span-2 relative rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-muted)] transition-all duration-300 hover:shadow-[0_4px_24px_rgba(166,124,82,0.08)] flex flex-col"
-              >
-                <div
-                  className="absolute top-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ background: "linear-gradient(90deg,#A67C52,#C4A882,transparent)" }}
-                  aria-hidden="true"
-                />
-                {/* Preview panel */}
-                <div className="h-44 flex-shrink-0">
-                  <ProjectPreview name={p.name} index={p.index} category={p.category} />
-                </div>
-                <div className="p-6 flex flex-col gap-4 flex-1">
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <p className="text-[10px] font-semibold tracking-[0.25em] uppercase" style={{ color: "#A67C52" }}>
-                        {p.index} — {p.category}
-                      </p>
-                    </div>
-                    <h3 className="text-xl font-bold text-[var(--color-text)] mb-1">{p.name}</h3>
-                    <p className="text-xs text-[var(--color-muted)] font-light mb-3">{p.tagline}</p>
-                    <p className="text-sm text-[var(--color-muted)] leading-relaxed line-clamp-3">{p.description}</p>
-                  </div>
-                  <div className="mt-auto space-y-3">
-                    <ul className="flex flex-wrap gap-1.5" role="list" aria-label={`${p.name} technologies`}>
-                      {p.techs.map((t) => (
-                        <li key={t}><span className="inline-block px-2 py-0.5 rounded border border-[var(--color-border)] text-[10px] font-medium text-[var(--color-muted)] bg-[var(--color-bg-subtle)]">{t}</span></li>
-                      ))}
-                    </ul>
-                    <ProjectLinks name={p.name} github={p.github} demo={p.demo} />
-                  </div>
-                </div>
-              </article>
-            );
-          })()}
-
-          {/* RealEstateMatcher — narrow card */}
-          {(() => {
-            const p = PROJECTS[1];
-            return (
-              <article
-                key={p.id}
-                className="group md:col-span-1 relative rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-muted)] transition-all duration-300 hover:shadow-[0_4px_24px_rgba(166,124,82,0.08)] flex flex-col"
-              >
-                <div
-                  className="absolute top-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ background: "linear-gradient(90deg,#A67C52,#C4A882,transparent)" }}
-                  aria-hidden="true"
-                />
-                <div className="h-44 flex-shrink-0">
-                  <ProjectPreview name={p.name} index={p.index} category={p.category} />
-                </div>
-                <div className="p-6 flex flex-col gap-3 flex-1">
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-[0.25em] uppercase mb-1" style={{ color: "#A67C52" }}>
-                      {p.index} — {p.category.split("·")[0].trim()}
-                    </p>
-                    <h3 className="text-lg font-bold text-[var(--color-text)] mb-1">{p.name}</h3>
-                    <p className="text-xs text-[var(--color-muted)] font-light mb-3">{p.tagline}</p>
-                    <p className="text-sm text-[var(--color-muted)] leading-relaxed line-clamp-3">{p.description}</p>
-                  </div>
-                  <div className="mt-auto space-y-3">
-                    <ul className="flex flex-wrap gap-1.5" role="list" aria-label={`${p.name} technologies`}>
-                      {p.techs.map((t) => (
-                        <li key={t}><span className="inline-block px-2 py-0.5 rounded border border-[var(--color-border)] text-[10px] font-medium text-[var(--color-muted)] bg-[var(--color-bg-subtle)]">{t}</span></li>
-                      ))}
-                    </ul>
-                    <ProjectLinks name={p.name} github={p.github} demo={p.demo} />
-                  </div>
-                </div>
-              </article>
-            );
-          })()}
-
-          {/* Toyverse 3D — narrow card */}
-          {(() => {
-            const p = PROJECTS[2];
-            return (
-              <article
-                key={p.id}
-                className="group md:col-span-1 relative rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-muted)] transition-all duration-300 hover:shadow-[0_4px_24px_rgba(166,124,82,0.08)] flex flex-col"
-              >
-                <div
-                  className="absolute top-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ background: "linear-gradient(90deg,#A67C52,#C4A882,transparent)" }}
-                  aria-hidden="true"
-                />
-                <div className="h-44 flex-shrink-0">
-                  <ProjectPreview name={p.name} index={p.index} category={p.category} />
-                </div>
-                <div className="p-6 flex flex-col gap-3 flex-1">
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-[0.25em] uppercase mb-1" style={{ color: "#A67C52" }}>
-                      {p.index} — {p.category.split("·")[0].trim()}
-                    </p>
-                    <h3 className="text-lg font-bold text-[var(--color-text)] mb-1">{p.name}</h3>
-                    <p className="text-xs text-[var(--color-muted)] font-light mb-3">{p.tagline}</p>
-                    <p className="text-sm text-[var(--color-muted)] leading-relaxed line-clamp-3">{p.description}</p>
-                  </div>
-                  <div className="mt-auto space-y-3">
-                    <ul className="flex flex-wrap gap-1.5" role="list" aria-label={`${p.name} technologies`}>
-                      {p.techs.map((t) => (
-                        <li key={t}><span className="inline-block px-2 py-0.5 rounded border border-[var(--color-border)] text-[10px] font-medium text-[var(--color-muted)] bg-[var(--color-bg-subtle)]">{t}</span></li>
-                      ))}
-                    </ul>
-                    <ProjectLinks name={p.name} github={p.github} demo={p.demo} />
-                  </div>
-                </div>
-              </article>
-            );
-          })()}
-
-          {/* MarginLeak — wide card, in progress */}
-          {(() => {
-            const p = PROJECTS[3];
-            return (
-              <article
-                key={p.id}
-                className="group md:col-span-2 relative rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)] transition-all duration-300 flex flex-col"
-                style={{ borderStyle: "dashed", background: "var(--color-bronze-tint, #F7F0E6)" }}
-              >
-                <div className="h-44 flex-shrink-0">
-                  <ProjectPreview name={p.name} index={p.index} category={p.category} inProgress />
-                </div>
-                <div className="p-6 flex flex-col gap-4 flex-1">
-                  <div>
-                    <div className="flex items-center gap-3 mb-2">
-                      <p className="text-[10px] font-semibold tracking-[0.25em] uppercase" style={{ color: "#A67C52" }}>
-                        {p.index} — {p.category}
-                      </p>
-                      <div
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border"
-                        style={{ borderColor: "#C4A882", background: "rgba(166,124,82,0.08)" }}
+                  <ul
+                    className="mt-6 flex flex-wrap gap-x-5 gap-y-2"
+                    role="list"
+                    aria-label={`${project.name} technologies`}
+                  >
+                    {project.techs.map((tech) => (
+                      <li
+                        key={tech}
+                        className="flex items-center gap-2 text-sm font-medium text-[#171D29]"
                       >
-                        <Construction size={10} style={{ color: "#A67C52" }} aria-hidden="true" />
-                        <span className="text-[9px] font-bold uppercase tracking-widest" style={{ color: "#A67C52" }}>In Progress</span>
-                      </div>
-                    </div>
-                    <h3 className="text-xl font-bold text-[var(--color-text)] mb-1">{p.name}</h3>
-                    <p className="text-xs text-[var(--color-muted)] font-light mb-3">{p.tagline}</p>
-                    <p className="text-sm text-[var(--color-muted)] leading-relaxed opacity-70">{p.description}</p>
-                  </div>
-                  <ul className="flex flex-wrap gap-1.5 mt-auto" role="list" aria-label={`${p.name} technologies`}>
-                    {p.techs.map((t) => (
-                      <li key={t}><span className="inline-block px-2 py-0.5 rounded border border-[var(--color-border)] text-[10px] font-medium text-[var(--color-muted)] bg-white/60">{t}</span></li>
+                        <span
+                          className="h-[5px] w-[5px] shrink-0 rotate-45 bg-[#55C6B5]"
+                          aria-hidden="true"
+                        />
+                        {tech}
+                      </li>
                     ))}
                   </ul>
+
+                  <ProjectLinks project={project} />
                 </div>
               </article>
+              </Reveal>
             );
-          })()}
-
+          })}
         </div>
       </div>
     </section>
