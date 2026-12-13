@@ -20,6 +20,9 @@ export const portfolioProfile = {
   githubHandle: "Rithishkrish25",
   linkedin: "https://linkedin.com/in/rithish-krishna-a-a302a1327",
   linkedinHandle: "rithish-krishna-a",
+  fiverr: "https://www.fiverr.com/rithish_krishna",
+  fiverrHandle: "rithish_krishna",
+  availability: "Open to internships & freelance projects",
   photo: "/images/profile.jpg",
   resume: "/resume.pdf",
   location: "India",
@@ -73,7 +76,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
     id: "backend",
     index: "03",
     label: "Backend Development",
-    skills: ["Node.js", "Express.js"],
+    skills: ["Node.js", "Express.js", "FastAPI", "REST APIs"],
   },
   {
     id: "databases",
@@ -238,8 +241,11 @@ export const PORTFOLIO_EXPERIENCE: readonly ExperienceItem[] = [
     programme: "",
     period: "June 2026",
     duration: "",
-    responsibilities: [],
-    techs: [],
+    responsibilities: [
+      "Completed a remote internship focused on Generative AI and Agentic AI.",
+      "Contributed to assigned tasks and developed technical skills during the internship.",
+    ],
+    techs: ["LLMs", "Prompt Engineering", "Generative AI"],
   },
   {
     id: "codsoft-ai",
@@ -252,8 +258,10 @@ export const PORTFOLIO_EXPERIENCE: readonly ExperienceItem[] = [
     programme: "",
     period: "July 2025 – August 2025",
     duration: "",
-    responsibilities: [],
-    techs: [],
+    responsibilities: [
+      "Completed a four-week virtual internship in Artificial Intelligence.",
+    ],
+    techs: ["Python", "Machine Learning"],
   },
   {
     id: "codsoft-python",
@@ -266,8 +274,66 @@ export const PORTFOLIO_EXPERIENCE: readonly ExperienceItem[] = [
     programme: "",
     period: "February 2025",
     duration: "",
-    responsibilities: [],
-    techs: [],
+    responsibilities: [
+      "Completed a four-week virtual internship in Python Programming.",
+    ],
+    techs: ["Python"],
   },
 ] as const;
 
+
+export interface ServiceItem {
+  id: string;
+  index: string;
+  title: string;
+  description: string;
+  deliverables: readonly string[];
+  techs: readonly string[];
+  note?: string;
+}
+
+export const SERVICES: readonly ServiceItem[] = [
+  {
+    id: "websites",
+    index: "01",
+    title: "Premium websites & landing pages",
+    description:
+      "A fast, mobile-responsive website that presents your business clearly and turns visitors into enquiries — designed to look premium, not like a generic template.",
+    deliverables: [
+      "Custom landing page or business website",
+      "Mobile-responsive layout for phone, tablet and desktop",
+      "Contact / enquiry section wired to your email",
+      "Clean, maintainable code you can extend later",
+    ],
+    techs: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
+    note: "From $80 · basic landing page delivered in 3 days",
+  },
+  {
+    id: "ai-chatbots",
+    index: "02",
+    title: "AI chatbot & RAG MVPs",
+    description:
+      "A working AI assistant trained on your own documents or data, so customers and teams get accurate answers from your content instead of generic responses.",
+    deliverables: [
+      "Chatbot grounded in your documents with RAG",
+      "Document upload and knowledge-base setup",
+      "Clean chat interface ready to embed or demo",
+      "Handover notes so you can update content yourself",
+    ],
+    techs: ["Gemini API", "LangGraph", "ChromaDB", "Python"],
+  },
+  {
+    id: "react-fixes",
+    index: "03",
+    title: "React / Next.js fixes & UI polish",
+    description:
+      "Focused help for an existing React or Next.js project — fixing what is broken, tightening the layout, and making the interface feel finished.",
+    deliverables: [
+      "Bug fixes and broken-layout repairs",
+      "Responsive fixes for mobile and tablet views",
+      "New sections or components in your existing style",
+      "UI polish: spacing, typography and consistency",
+    ],
+    techs: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+  },
+] as const;

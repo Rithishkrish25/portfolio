@@ -13,6 +13,7 @@ const BASE_NAV_LINKS: readonly NavLink[] = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
+  { label: "Services", href: "#services" },
   { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
@@ -20,7 +21,7 @@ const BASE_NAV_LINKS: readonly NavLink[] = [
 function buildNavLinks(showCertifications: boolean): NavLink[] {
   if (!showCertifications) return [...BASE_NAV_LINKS];
   return [
-    ...BASE_NAV_LINKS.slice(0, 5),
+    ...BASE_NAV_LINKS.slice(0, 6),
     { label: "Certifications", href: "#certifications" },
     BASE_NAV_LINKS[BASE_NAV_LINKS.length - 1],
   ];

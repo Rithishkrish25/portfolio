@@ -1,4 +1,4 @@
-import { ArrowUpRight, ExternalLink, FileDown, GitBranch, Mail } from "lucide-react";
+import { ArrowUpRight, Briefcase, ExternalLink, FileDown, GitBranch, Mail } from "lucide-react";
 import { portfolioProfile } from "@/data/portfolio-content";
 
 const CONTACT_ITEMS = [
@@ -29,6 +29,16 @@ const CONTACT_ITEMS = [
     href: portfolioProfile.github,
     cta: "View repositories",
     Icon: GitBranch,
+    external: true,
+    download: false,
+  },
+  {
+    id: "fiverr",
+    label: "Fiverr",
+    value: `fiverr.com/${portfolioProfile.fiverrHandle}`,
+    href: portfolioProfile.fiverr,
+    cta: "Hire me",
+    Icon: Briefcase,
     external: true,
     download: false,
   },

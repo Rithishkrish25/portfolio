@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { ArrowUpRight, ExternalLink, GitBranch, Mail } from "lucide-react";
+import { ArrowUpRight, Briefcase, ExternalLink, GitBranch, Mail } from "lucide-react";
 import { portfolioProfile } from "@/data/portfolio-content";
 
 const BASE_NAV_LINKS = [
@@ -9,6 +9,7 @@ const BASE_NAV_LINKS = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
+  { label: "Services", href: "#services" },
   { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ] as const;
@@ -27,6 +28,12 @@ const SOCIAL_LINKS = [
     label: "LinkedIn",
     href: portfolioProfile.linkedin,
     Icon: ExternalLink,
+  },
+  {
+    id: "fiverr",
+    label: "Fiverr",
+    href: portfolioProfile.fiverr,
+    Icon: Briefcase,
   },
   {
     id: "email",
@@ -48,7 +55,7 @@ export default function Footer({
 }) {
   const navLinks = showCertifications
     ? [
-        ...BASE_NAV_LINKS.slice(0, 5),
+        ...BASE_NAV_LINKS.slice(0, 6),
         CERT_LINK,
         BASE_NAV_LINKS[BASE_NAV_LINKS.length - 1],
       ]
@@ -170,7 +177,9 @@ export default function Footer({
                         ? portfolioProfile.email
                         : id === "github"
                           ? portfolioProfile.githubHandle
-                          : portfolioProfile.linkedinHandle}
+                          : id === "fiverr"
+                            ? portfolioProfile.fiverrHandle
+                            : portfolioProfile.linkedinHandle}
                     </span>
                   </a>
                 </li>
