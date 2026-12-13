@@ -3,6 +3,7 @@
 import { useRef, useState, type PointerEvent } from "react";
 import { ArrowUpRight, GitBranch } from "lucide-react";
 import { PORTFOLIO_PROJECTS, type ProjectItem } from "@/data/portfolio-content";
+import Reveal from "@/components/Reveal";
 
 const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#101B2D] focus-visible:ring-offset-2 focus-visible:ring-offset-white";
@@ -265,49 +266,49 @@ export default function Projects() {
       <div className="mx-auto w-full max-w-[1280px]">
         <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-16">
           {/* ── Heading ───────────────────────────────────────────────── */}
-          <div className="lg:col-span-7">
+          <Reveal className="lg:col-span-7">
             <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#101B2D]">
               <span
                 className="h-[2px] w-8 shrink-0 bg-[#55C6B5]"
                 aria-hidden="true"
               />
-              Selected Work
+              03 — Selected Work
             </p>
             <h2
               id="projects-heading"
-              className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#101B2D] sm:text-5xl lg:text-[3.35rem]"
+              className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#101B2D] sm:text-5xl lg:text-[3.9rem]"
             >
               Things I&rsquo;ve{" "}
               <span className="font-normal text-[#667085]">built</span>
               <span className="text-[#0F766E]">.</span>
             </h2>
-          </div>
+          </Reveal>
 
           {/* ── Introduction ──────────────────────────────────────────── */}
-          <p className="max-w-[46ch] text-base leading-relaxed text-[#667085] sm:text-lg lg:col-span-5 lg:self-end">
+          <Reveal delay={120} className="lg:col-span-5 lg:self-end">
+          <p className="max-w-[46ch] text-base leading-relaxed text-[#667085] sm:text-lg">
             Spanning full-stack development, AI, data analytics and
             interactive 3D — with source code and live demos linked where
             available.
           </p>
+          </Reveal>
         </div>
 
         {/* ── Case-study rows ─────────────────────────────────────────── */}
         <div className="mt-14 divide-y divide-[#D6E0EA]/80 border-y border-[#D6E0EA]">
-          {PORTFOLIO_PROJECTS.map((project) => {
+          {PORTFOLIO_PROJECTS.map((project, projectIndex) => {
             const headingId = `${project.id}-heading`;
             return (
+              <Reveal key={project.id} delay={Math.min(projectIndex * 60, 180)}>
               <article
                 key={project.id}
                 aria-labelledby={headingId}
-                className="grid grid-cols-1 gap-y-5 py-10 transition-transform duration-300 ease-out motion-safe:hover:translate-x-1 motion-reduce:transition-none md:grid-cols-12 md:gap-x-10 lg:gap-x-16"
+                className="group grid grid-cols-1 gap-y-5 py-10 transition-transform duration-300 ease-out motion-safe:hover:translate-x-1 motion-reduce:transition-none md:grid-cols-12 md:gap-x-10 lg:gap-x-16"
               >
                 {/* ── Meta rail ─────────────────────────────────────── */}
                 <div className="md:col-span-12 lg:order-1 lg:col-span-3">
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-2 lg:flex-col lg:flex-wrap lg:items-start lg:gap-x-0 lg:gap-y-3">
-                    <p
-                      className="font-mono text-sm font-semibold tabular-nums text-[#0F766E]"
-                      aria-hidden="true"
-                    >
+                    <p className="project-outline-index" aria-hidden="true">
                       {project.index}
                     </p>
                     <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#667085]">
@@ -338,7 +339,7 @@ export default function Projects() {
                         : "text-2xl sm:text-3xl"
                     }`}
                   >
-                    {project.name}
+                    <span className="project-title-sweep">{project.name}</span>
                   </h3>
                   <p className="mt-2 text-base font-medium leading-relaxed text-[#0F766E] sm:text-lg">
                     {project.tagline}
@@ -369,6 +370,7 @@ export default function Projects() {
                   <ProjectLinks project={project} />
                 </div>
               </article>
+              </Reveal>
             );
           })}
         </div>

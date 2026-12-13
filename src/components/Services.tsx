@@ -1,5 +1,6 @@
 import { ArrowUpRight, Check, Mail } from "lucide-react";
 import { SERVICES, portfolioProfile } from "@/data/portfolio-content";
+import Reveal from "@/components/Reveal";
 
 const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#101B2D] focus-visible:ring-offset-2 focus-visible:ring-offset-white";
@@ -14,17 +15,17 @@ export default function Services() {
       <div className="mx-auto w-full max-w-[1280px]">
         <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-16">
           {/* ── Heading ───────────────────────────────────────────────── */}
-          <div className="lg:col-span-7">
+          <Reveal className="lg:col-span-7">
             <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#101B2D]">
               <span
                 className="h-[2px] w-8 shrink-0 bg-[#55C6B5]"
                 aria-hidden="true"
               />
-              Services
+              04 — Services
             </p>
             <h2
               id="services-heading"
-              className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#101B2D] sm:text-5xl lg:text-[3.35rem]"
+              className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#101B2D] sm:text-5xl lg:text-[3.9rem]"
             >
               What I can{" "}
               <span className="font-normal text-[#667085]">
@@ -32,22 +33,25 @@ export default function Services() {
               </span>
               <span className="text-[#0F766E]">.</span>
             </h2>
-          </div>
+          </Reveal>
 
           {/* ── Introduction ──────────────────────────────────────────── */}
-          <p className="max-w-[46ch] text-base leading-relaxed text-[#667085] sm:text-lg lg:col-span-5 lg:self-end">
+          <Reveal delay={120} className="lg:col-span-5 lg:self-end">
+          <p className="max-w-[46ch] text-base leading-relaxed text-[#667085] sm:text-lg">
             Freelance help for small businesses, startups and creators —
             premium websites, practical AI tools, and focused React fixes.
           </p>
+          </Reveal>
         </div>
 
         {/* ── Service cards ───────────────────────────────────────────── */}
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {SERVICES.map((service) => (
+          {SERVICES.map((service, i) => (
+            <Reveal key={service.id} delay={i * 110} className="h-full">
             <article
               key={service.id}
               aria-labelledby={`${service.id}-service-heading`}
-              className="service-card-3d flex flex-col rounded-2xl border border-[#D6E0EA] bg-[#F5F6F8]/60 p-6 hover:border-[#55C6B5]/60 hover:bg-white sm:p-7"
+              className="service-card-3d flex h-full flex-col rounded-2xl border border-[#D6E0EA] bg-[#F5F6F8]/60 p-6 hover:border-[#55C6B5]/60 hover:bg-white sm:p-7"
             >
               <p
                 className="font-mono text-sm font-semibold tabular-nums text-[#0F766E]"
@@ -105,6 +109,7 @@ export default function Services() {
                 </p>
               )}
             </article>
+            </Reveal>
           ))}
         </div>
 

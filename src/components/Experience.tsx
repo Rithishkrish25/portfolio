@@ -1,4 +1,5 @@
 import { PORTFOLIO_EXPERIENCE } from "@/data/portfolio-content";
+import Reveal from "@/components/Reveal";
 
 export default function Experience() {
   return (
@@ -10,40 +11,46 @@ export default function Experience() {
       <div className="mx-auto w-full max-w-[1280px]">
         <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-16">
           {/* ── Heading ───────────────────────────────────────────────── */}
-          <div className="lg:col-span-7">
+          <Reveal className="lg:col-span-7">
             <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#101B2D]">
               <span
                 className="h-[2px] w-8 shrink-0 bg-[#55C6B5]"
                 aria-hidden="true"
               />
-              Experience
+              05 — Experience
             </p>
             <h2
               id="experience-heading"
-              className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#101B2D] sm:text-5xl lg:text-[3.35rem]"
+              className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#101B2D] sm:text-5xl lg:text-[3.9rem]"
             >
               Where I&rsquo;ve been{" "}
               <span className="font-normal text-[#667085]">working</span>
               <span className="text-[#0F766E]">.</span>
             </h2>
-          </div>
+          </Reveal>
 
           {/* ── Introduction ──────────────────────────────────────────── */}
-          <p className="max-w-[46ch] text-base leading-relaxed text-[#667085] sm:text-lg lg:col-span-5 lg:self-end">
+          <Reveal delay={120} className="lg:col-span-5 lg:self-end">
+          <p className="max-w-[46ch] text-base leading-relaxed text-[#667085] sm:text-lg">
             Internship experience spanning full-stack web development and AI.
           </p>
+          </Reveal>
         </div>
 
         {/* ── Timeline rows ───────────────────────────────────────────── */}
-        <div className="mt-14 divide-y divide-[#D6E0EA]/80 border-y border-[#D6E0EA]">
-          {PORTFOLIO_EXPERIENCE.map((exp) => {
+        <Reveal className="exp-timeline mt-14">
+          <span className="exp-timeline__line" aria-hidden="true" />
+          <div className="divide-y divide-[#D6E0EA]/80 border-y border-[#D6E0EA]">
+          {PORTFOLIO_EXPERIENCE.map((exp, expIndex) => {
             const headingId = `${exp.id}-heading`;
             return (
+              <Reveal key={exp.id} delay={Math.min(expIndex * 90, 270)}>
               <article
                 key={exp.id}
                 aria-labelledby={headingId}
-                className="grid grid-cols-1 gap-y-4 py-10 md:grid-cols-12 md:gap-x-10 lg:gap-x-16"
+                className="relative grid grid-cols-1 gap-y-4 py-10 pl-8 sm:pl-12 md:grid-cols-12 md:gap-x-10 lg:gap-x-16"
               >
+                <span className="exp-timeline__node" aria-hidden="true" />
                 {/* ── Meta rail ─────────────────────────────────────── */}
                 <div className="md:col-span-12 lg:col-span-3">
                   <p
@@ -127,9 +134,11 @@ export default function Experience() {
                   )}
                 </div>
               </article>
+              </Reveal>
             );
           })}
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

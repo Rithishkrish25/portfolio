@@ -1,5 +1,6 @@
 import { ArrowUpRight, Briefcase, ExternalLink, FileDown, GitBranch, Mail } from "lucide-react";
 import { portfolioProfile } from "@/data/portfolio-content";
+import Reveal from "@/components/Reveal";
 
 const CONTACT_ITEMS = [
   {
@@ -67,17 +68,17 @@ export default function Contact() {
       <div className="mx-auto w-full max-w-[1280px]">
         <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-16">
           {/* ── Heading ───────────────────────────────────────────────── */}
-          <div className="lg:col-span-7">
+          <Reveal className="lg:col-span-7">
             <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#101B2D]">
               <span
                 className="h-[2px] w-8 shrink-0 bg-[#55C6B5]"
                 aria-hidden="true"
               />
-              Contact
+              06 — Contact
             </p>
             <h2
               id="contact-heading"
-              className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#101B2D] sm:text-5xl lg:text-[3.35rem]"
+              className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#101B2D] sm:text-5xl lg:text-[3.9rem]"
             >
               Let&rsquo;s build{" "}
               <span className="font-normal text-[#667085]">
@@ -85,18 +86,21 @@ export default function Contact() {
               </span>
               <span className="text-[#0F766E]">.</span>
             </h2>
-          </div>
+          </Reveal>
 
           {/* ── Introduction ──────────────────────────────────────────── */}
-          <p className="max-w-[46ch] text-base leading-relaxed text-[#667085] sm:text-lg lg:col-span-5 lg:self-end">
+          <Reveal delay={120} className="lg:col-span-5 lg:self-end">
+          <p className="max-w-[46ch] text-base leading-relaxed text-[#667085] sm:text-lg">
             I&rsquo;m open to opportunities, collaborations, and conversations
             around Full Stack Development, AI, Data Analytics, and
             Generative AI.
           </p>
+          </Reveal>
         </div>
 
         {/* ── Contact rows ────────────────────────────────────────────── */}
-        <div className="mt-14 divide-y divide-[#D6E0EA]/80 border-y border-[#D6E0EA]">
+        <Reveal delay={80} className="mt-14">
+        <div className="divide-y divide-[#D6E0EA]/80 border-y border-[#D6E0EA]">
           {CONTACT_ITEMS.map(
             ({ id, label, value, href, cta, Icon, external, download }) => (
               <a
@@ -144,6 +148,26 @@ export default function Contact() {
             ),
           )}
         </div>
+        </Reveal>
+
+        {/* ── Closing statement ─────────────────────────────────────── */}
+        <Reveal className="mt-24 text-center sm:mt-32">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#0F766E]">
+            Open to internships &amp; collaborations
+          </p>
+          <p className="contact-closing mx-auto mt-6 max-w-[16ch] font-display text-5xl font-bold leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+            Let&rsquo;s build something people remember.
+          </p>
+          <a
+            href={`mailto:${portfolioProfile.email}`}
+            aria-label={`Send email to ${portfolioProfile.name}`}
+            className={`contact-email-cta premium-button--shine mt-10 inline-flex min-h-[56px] items-center gap-3 rounded-full bg-[#101B2D] px-8 text-base font-semibold text-white transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none ${FOCUS_RING}`}
+          >
+            <Mail size={18} aria-hidden="true" />
+            {portfolioProfile.email}
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 
 import Navbar from "@/components/Navbar";
 import PremiumHero from "@/components/PremiumHero";
+import SkillsMarquee from "@/components/SkillsMarquee";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
@@ -20,6 +21,7 @@ export default function Home() {
       <Navbar showCertifications={hasRealCerts} />
       <main id="main-content">
         <PremiumHero />
+        <SkillsMarquee />
         <About />
         <Skills />
         <Projects />
