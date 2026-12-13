@@ -18,7 +18,7 @@ export const portfolioProfile = {
   email: "vkrithish25@gmail.com",
   github: "https://github.com/Rithishkrish25",
   githubHandle: "Rithishkrish25",
-  linkedin: "https://linkedin.com/in/rithish-krishna-a-a302a1327",
+  linkedin: "https://linkedin.com/in/rithish-krishna-dev",
   linkedinHandle: "rithish-krishna-a",
   fiverr: "https://www.fiverr.com/rithish_krishna",
   fiverrHandle: "rithish_krishna",
