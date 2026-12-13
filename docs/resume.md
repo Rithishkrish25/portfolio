@@ -1,6 +1,6 @@
 # RITHISH KRISHNA A
 
-vkrithish25@gmail.com | github.com/Rithishkrish25 | linkedin.com/in/rithish-krishna-a-a302a1327
+vkrithish25@gmail.com | github.com/Rithishkrish25 | linkedin.com/in/rithish-krishna-dev
 
 ## SUMMARY
 
