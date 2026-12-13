@@ -61,7 +61,7 @@ function CertAsset({ cert, size = "gallery" }: { cert: Certificate; size?: "gall
       )}
       <span
         className="font-semibold tracking-[0.18em] uppercase"
-        style={{ fontSize: size === "modal" ? "0.75rem" : "0.65rem", color: "#A67C52", opacity: 0.6 }}
+        style={{ fontSize: size === "modal" ? "0.75rem" : "0.65rem", color: "#7A5C3A", opacity: 0.9 }}
       >
         {cert.placeholder
           ? "Add certificate asset"
@@ -72,7 +72,7 @@ function CertAsset({ cert, size = "gallery" }: { cert: Certificate; size?: "gall
       {cert.placeholder && (
         <span
           className="text-[10px] leading-relaxed max-w-[180px]"
-          style={{ color: "#A67C52", opacity: 0.45 }}
+          style={{ color: "#7A5C3A", opacity: 0.85 }}
         >
           Place your file in{" "}
           <code className="font-mono bg-white/50 px-1 py-0.5 rounded">
@@ -181,7 +181,7 @@ function CertModal({
         {/* Header */}
         <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-[var(--color-border)] shrink-0">
           <div>
-            <p className="text-[10px] font-semibold tracking-[0.25em] uppercase mb-1" style={{ color: "#A67C52" }}>
+            <p className="text-[10px] font-semibold tracking-[0.25em] uppercase mb-1" style={{ color: "#7A5C3A" }}>
               {cert.placeholder ? "Organisation" : cert.organisation}
             </p>
             <h3 className="text-lg sm:text-xl font-bold text-[var(--color-text)] leading-snug">
@@ -224,7 +224,7 @@ function CertModal({
                 rel="noopener noreferrer"
                 aria-label={`Verify ${cert.title} credential`}
                 className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-xs font-semibold transition-all duration-200 hover:gap-2.5"
-                style={{ border: "1px solid #A67C52", color: "#A67C52" }}
+                style={{ border: "1px solid #A67C52", color: "#7A5C3A" }}
               >
                 <ExternalLink size={13} aria-hidden="true" />
                 Verify Credential
@@ -343,7 +343,7 @@ function CertFrame({
               {cert.placeholder && (
                 <div
                   className="absolute top-2 right-2 px-2 py-1 rounded text-[9px] font-bold uppercase tracking-widest"
-                  style={{ background: "rgba(247,240,230,0.92)", color: "#A67C52", border: "1px solid #C4A882" }}
+                  style={{ background: "rgba(247,240,230,0.92)", color: "#7A5C3A", border: "1px solid #C4A882" }}
                 >
                   Sample
                 </div>
@@ -367,7 +367,7 @@ function CertFrame({
         <div className="mt-3 px-1">
           <p
             className="text-[10px] font-semibold tracking-[0.22em] uppercase mb-0.5 truncate"
-            style={{ color: "#A67C52" }}
+            style={{ color: "#7A5C3A" }}
           >
             {cert.placeholder ? "Organisation" : cert.organisation}
           </p>
@@ -420,7 +420,7 @@ export default function Certifications() {
           {/* ── Section header ───────────────────────────────────────── */}
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-5">
             <div>
-              <p className="text-[10px] font-semibold tracking-[0.3em] uppercase mb-3" style={{ color: "#A67C52" }}>
+              <p className="text-[10px] font-semibold tracking-[0.3em] uppercase mb-3" style={{ color: "#7A5C3A" }}>
                 Selected Achievements
               </p>
               <h2 id="certifications-heading" className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.02em] text-[var(--color-text)] leading-[1.08] max-w-xl">

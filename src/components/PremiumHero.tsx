@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,25 +15,181 @@ const HeroSculpture3D = dynamic(
   }
 );
 
-export default function PremiumHero() {
+const ROTATING_ROLES = [
+  "Full Stack Developer",
+  "AI Engineer",
+  "RAG & LLM Builder",
+  "3D Web Creator",
+] as const;
+
+const HERO_STATS = [
+  { value: 4, decimals: 0, label: "Internships" },
+  { value: 5, decimals: 0, label: "Projects built" },
+  { value: 8.2, decimals: 1, label: "CGPA / 10" },
+  { value: 27, decimals: 0, label: "NCAT All India Rank" },
+] as const;
+
+function RotatingRole() {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(
+      () => setIndex((i) => (i + 1) % ROTATING_ROLES.length),
+      2400,
+    );
+    return () => window.clearInterval(id);
+  }, []);
   return (
-    <section id="hero" className="premium-hero">
-      <div className="premium-hero__bg" aria-hidden="true" />
+    <span className="premium-role-rotator" aria-hidden="true">
+      <span key={index} className="premium-role-word">
+        {ROTATING_ROLES[index]}
+      </span>
+    </span>
+  );
+}
+
+function HeroStats() {
+  const ref = useRef<HTMLDListElement>(null);
+  const [values, setValues] = useState<number[]>(HERO_STATS.map((s) => s.value));
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        const start = performance.now();
+        const tick = (now: number) => {
+          const t = Math.min((now - start) / 1300, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          setValues(HERO_STATS.map((s) => s.value * eased));
+          if (t < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <dl ref={ref} className="premium-hero__stats">
+      {HERO_STATS.map((stat, i) => (
+        <div key={stat.label} className="premium-hero__stat">
+          <dd>{values[i].toFixed(stat.decimals)}</dd>
+          <dt>{stat.label}</dt>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export default function PremiumHero() {
+  const ctaRef = useRef<HTMLAnchorElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const spotRaf = useRef(0);
+  const spotPos = useRef({ x: 0, y: 0 });
+
+  /* Cursor spotlight: CSS vars updated via rAF, no re-render per move */
+  function handleHeroMove(event: PointerEvent<HTMLElement>) {
+    const el = heroRef.current;
+    if (!el) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(hover: none), (pointer: coarse)").matches
+    ) {
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    spotPos.current = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    if (spotRaf.current) return;
+    spotRaf.current = requestAnimationFrame(() => {
+      spotRaf.current = 0;
+      el.style.setProperty("--spot-x", `${spotPos.current.x.toFixed(0)}px`);
+      el.style.setProperty("--spot-y", `${spotPos.current.y.toFixed(0)}px`);
+      el.style.setProperty("--spot-o", "1");
+    });
+  }
+
+  function handleCtaMove(event: PointerEvent<HTMLAnchorElement>) {
+    const el = ctaRef.current;
+    if (!el) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(hover: none)").matches
+    ) {
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    const dx = (event.clientX - rect.left - rect.width / 2) * 0.18;
+    const dy = (event.clientY - rect.top - rect.height / 2) * 0.28;
+    el.style.transform = `translate(${Math.max(-7, Math.min(7, dx)).toFixed(1)}px, ${Math.max(-5, Math.min(5, dy)).toFixed(1)}px)`;
+  }
+
+  return (
+    <section
+      id="hero"
+      ref={heroRef}
+      className="premium-hero"
+      onPointerMove={handleHeroMove}
+      onPointerLeave={() => heroRef.current?.style.setProperty("--spot-o", "0")}
+    >
+      <div className="premium-hero__bg" aria-hidden="true">
+        <span className="aurora aurora--teal" />
+        <span className="aurora aurora--cyan" />
+        <span className="aurora aurora--deep" />
+        <span className="premium-hero__gridlines" />
+        <span className="premium-hero__spotlight" />
+        <span className="premium-hero__grain" />
+      </div>
       <div className="premium-hero__grid">
         {/* Left: Copy column */}
         <div className="premium-hero__copy">
+          <p className="premium-availability">
+            <span className="premium-availability__dot" aria-hidden="true" />
+            {portfolioProfile.availability}
+          </p>
           <p className="premium-eyebrow">
             <span className="premium-eyebrow__dot" aria-hidden="true" />
             PORTFOLIO · {portfolioProfile.year}
           </p>
           <h1 className="premium-hero__title">
             <span className="premium-hero__greeting">Hello, I&apos;m</span>
-            <span className="premium-hero__name">{portfolioProfile.name}</span>
+            <span className="premium-hero__name">
+              {portfolioProfile.name.split(" ").map((word, i) => (
+                <span key={word} className="premium-name-mask">
+                  <span
+                    className="premium-name-word"
+                    style={{ animationDelay: `${120 + i * 110}ms` }}
+                  >
+                    {word}
+                  </span>
+                </span>
+              ))}
+            </span>
           </h1>
-          <p className="premium-hero__role">{portfolioProfile.role}</p>
+          <p className="premium-hero__role">
+            <span className="sr-only">{portfolioProfile.role}</span>
+            <RotatingRole />
+          </p>
           <p className="premium-hero__intro">{portfolioProfile.summary}</p>
           <div className="premium-hero__actions">
-            <Link className="premium-button premium-button--primary" href="#projects">
+            <Link
+              ref={ctaRef}
+              onPointerMove={handleCtaMove}
+              onPointerLeave={() => {
+                if (ctaRef.current) ctaRef.current.style.transform = "";
+              }}
+              className="premium-button premium-button--primary premium-button--shine"
+              href="#projects"
+            >
               View Projects
               <span className="premium-button__arrow" aria-hidden="true">→</span>
             </Link>
@@ -82,6 +239,7 @@ export default function PremiumHero() {
               <span>Email</span>
             </a>
           </div>
+          <HeroStats />
         </div>
 
         {/* Right: Portrait + 3D sculpture integrated */}
@@ -123,6 +281,10 @@ export default function PremiumHero() {
           </div>
         </div>
       </div>
+      <a href="#about" className="premium-scroll-cue" aria-label="Scroll to about section">
+        <span className="premium-scroll-cue__label">Scroll</span>
+        <span className="premium-scroll-cue__line" aria-hidden="true" />
+      </a>
     </section>
   );
 }

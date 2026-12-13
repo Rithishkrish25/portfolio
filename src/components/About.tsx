@@ -3,6 +3,7 @@ import {
   portfolioDomains,
   PORTFOLIO_EDUCATION,
 } from "@/data/portfolio-content";
+import Reveal from "@/components/Reveal";
 
 const leadSentence = portfolioProfile.aboutLead.replace(
   /^I’m\s+[^,]+,\s*a\s+/,
@@ -19,17 +20,17 @@ export default function About() {
       <div className="mx-auto w-full max-w-[1280px]">
         <div className="grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-16">
           {/* ── Heading ───────────────────────────────────────────────── */}
-          <div className="lg:col-span-7">
+          <Reveal className="lg:col-span-7">
             <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#101B2D]">
               <span
                 className="h-[2px] w-8 shrink-0 bg-[#55C6B5]"
                 aria-hidden="true"
               />
-              About
+              01 — About
             </p>
             <h2
               id="about-heading"
-              className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#101B2D] sm:text-5xl lg:text-[3.35rem]"
+              className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-[#101B2D] sm:text-5xl lg:text-[3.9rem]"
             >
               Turning ideas into{" "}
               <span className="font-normal text-[#667085]">
@@ -37,17 +38,17 @@ export default function About() {
               </span>
               <span className="text-[#0F766E]">.</span>
             </h2>
-          </div>
+          </Reveal>
 
           {/* ── Lead ──────────────────────────────────────────────────── */}
-          <div className="lg:col-span-5 lg:self-end">
+          <Reveal delay={120} className="lg:col-span-5 lg:self-end">
             <p className="border-l-2 border-[#55C6B5] pl-5 text-lg font-medium leading-relaxed text-[#171D29] sm:text-xl">
               {leadSentence}
             </p>
-          </div>
+          </Reveal>
 
           {/* ── Body and focus areas ──────────────────────────────────── */}
-          <div className="lg:col-span-7">
+          <Reveal delay={80} className="lg:col-span-7">
             <div className="max-w-[62ch] space-y-5">
               {portfolioProfile.aboutBio.slice(1).map((paragraph) => (
                 <p
@@ -85,13 +86,11 @@ export default function About() {
                 ))}
               </ul>
             </div>
-          </div>
+          </Reveal>
 
           {/* ── Education ─────────────────────────────────────────────── */}
-          <aside
-            aria-labelledby="education-heading"
-            className="lg:col-span-5"
-          >
+          <Reveal delay={160} className="lg:col-span-5">
+          <aside aria-labelledby="education-heading">
             <div className="rounded-2xl border border-[#D6E0EA]/80 bg-[#F5F6F8] p-6 shadow-[var(--shadow-sm)] sm:p-8">
               <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#101B2D]">
                 <span
@@ -138,6 +137,7 @@ export default function About() {
               </dl>
             </div>
           </aside>
+          </Reveal>
         </div>
       </div>
     </section>
