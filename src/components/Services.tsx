@@ -47,7 +47,7 @@ export default function Services() {
             <article
               key={service.id}
               aria-labelledby={`${service.id}-service-heading`}
-              className="flex flex-col rounded-2xl border border-[#D6E0EA] bg-[#F5F6F8]/60 p-6 transition-colors duration-200 hover:border-[#55C6B5]/60 hover:bg-white motion-reduce:transition-none sm:p-7"
+              className="service-card-3d flex flex-col rounded-2xl border border-[#D6E0EA] bg-[#F5F6F8]/60 p-6 hover:border-[#55C6B5]/60 hover:bg-white sm:p-7"
             >
               <p
                 className="font-mono text-sm font-semibold tabular-nums text-[#0F766E]"

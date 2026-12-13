@@ -1,3 +1,6 @@
+"use client";
+
+import { useRef, useState, type PointerEvent } from "react";
 import { ArrowUpRight, GitBranch } from "lucide-react";
 import { PORTFOLIO_PROJECTS, type ProjectItem } from "@/data/portfolio-content";
 
@@ -119,38 +122,101 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
   const address = project.demo
     ? project.demo.replace("https://", "")
     : project.category;
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [screenshotFailed, setScreenshotFailed] = useState(false);
+  const showScreenshot = Boolean(project.screenshot) && !screenshotFailed;
+
+  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
+    const frame = frameRef.current;
+    if (!frame) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(hover: none)").matches
+    ) {
+      return;
+    }
+    const rect = frame.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    frame.style.setProperty("--rx", `${(-py * 7).toFixed(2)}deg`);
+    frame.style.setProperty("--ry", `${(px * 7).toFixed(2)}deg`);
+    frame.style.setProperty("--mx", `${((px + 0.5) * 100).toFixed(1)}%`);
+    frame.style.setProperty("--my", `${((py + 0.5) * 100).toFixed(1)}%`);
+    frame.style.setProperty("--shift-x", `${(px * -10).toFixed(1)}px`);
+    frame.style.setProperty("--shift-y", `${(py * -8).toFixed(1)}px`);
+  }
+
+  function handlePointerLeave() {
+    const frame = frameRef.current;
+    if (!frame) return;
+    frame.style.setProperty("--rx", "0deg");
+    frame.style.setProperty("--ry", "0deg");
+    frame.style.setProperty("--shift-x", "0px");
+    frame.style.setProperty("--shift-y", "0px");
+  }
+
   return (
-    <div
-      role="img"
-      aria-label={`${project.name} — ${project.tagline} (${project.category})`}
-      className="overflow-hidden rounded-2xl border border-[#101B2D]/15 bg-[#101B2D] shadow-[0_18px_40px_-18px_rgba(16,27,45,0.45)]"
-    >
-      <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3" aria-hidden="true">
-        <span className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-          <span className="h-2.5 w-2.5 rounded-full" style={{ background: accent }} />
-        </span>
-        <span className="min-w-0 truncate rounded-md bg-white/[0.07] px-2.5 py-1 font-mono text-[11px] text-[#D6E0EA]">
-          {address}
-        </span>
-      </div>
+    <div className="project-visual-scene">
       <div
-        className="aspect-[16/9] w-full p-3 sm:p-4"
-        style={{
-          background: `radial-gradient(ellipse 90% 90% at 50% 0%, ${accent}26 0%, transparent 65%), #101B2D`,
-        }}
-        aria-hidden="true"
+        ref={frameRef}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        className="project-visual-3d"
       >
-        <ProjectMotif project={project} accent={accent} />
-      </div>
-      <div className="border-t border-white/10 px-4 py-3.5" aria-hidden="true">
-        <p className="truncate font-display text-sm font-bold tracking-tight text-white">
-          {project.name}
-        </p>
-        <p className="mt-0.5 truncate text-xs text-[#D6E0EA]">
-          {project.tagline}
-        </p>
+        <div className="project-visual-clip overflow-hidden rounded-2xl border border-[#101B2D]/15 bg-[#101B2D]">
+          <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3" aria-hidden="true">
+            <span className="flex gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+              <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+              <span className="h-2.5 w-2.5 rounded-full" style={{ background: accent }} />
+            </span>
+            <span className="min-w-0 truncate rounded-md bg-white/[0.07] mr-14 px-2.5 py-1 font-mono text-[11px] text-[#D6E0EA]">
+              {address}
+            </span>
+          </div>
+          {showScreenshot ? (
+            <div className="aspect-[16/9] w-full overflow-hidden bg-[#101B2D]">
+              {/* Plain img: local SVG screenshot with onError motif fallback. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={project.screenshot}
+                alt={`${project.name} live application screenshot`}
+                loading="lazy"
+                onError={() => setScreenshotFailed(true)}
+                className="project-visual-shot h-full w-full object-cover object-top"
+              />
+            </div>
+          ) : (
+            <div
+              role="img"
+              aria-label={`${project.name} — ${project.tagline} (${project.category})`}
+              className="aspect-[16/9] w-full p-3 sm:p-4"
+              style={{
+                background: `radial-gradient(ellipse 90% 90% at 50% 0%, ${accent}26 0%, transparent 65%), #101B2D`,
+              }}
+            >
+              <div className="project-visual-shot h-full w-full" aria-hidden="true">
+                <ProjectMotif project={project} accent={accent} />
+              </div>
+            </div>
+          )}
+          <div className="border-t border-white/10 px-4 py-3.5" aria-hidden="true">
+            <p className="truncate font-display text-sm font-bold tracking-tight text-white">
+              {project.name}
+            </p>
+            <p className="mt-0.5 truncate text-xs text-[#D6E0EA]">
+              {project.tagline}
+            </p>
+          </div>
+        </div>
+        <div className="project-visual-sheen" aria-hidden="true" />
+        <span className="project-visual-chip" aria-hidden="true">
+          <span
+            className="h-1.5 w-1.5 rounded-full"
+            style={{ background: accent }}
+          />
+          {project.demo ? "Live" : project.inProgress ? "In progress" : "Source"}
+        </span>
       </div>
     </div>
   );

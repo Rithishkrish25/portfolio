@@ -22,7 +22,7 @@ export const portfolioProfile = {
   linkedinHandle: "rithish-krishna-a",
   fiverr: "https://www.fiverr.com/rithish_krishna",
   fiverrHandle: "rithish_krishna",
-  availability: "Open to internships & freelance projects",
+  availability: "Open to internships",
   photo: "/images/profile.jpg",
   resume: "/resume.pdf",
   location: "India",
@@ -114,6 +114,7 @@ export interface ProjectItem {
   techs: readonly string[];
   github?: string;
   demo?: string;
+  screenshot?: string;
   featured?: boolean;
   inProgress?: boolean;
 }
@@ -138,6 +139,7 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
     ],
     github: "https://github.com/Rithishkrish25/EduGen-AI",
     demo: "https://edu-gen-ai-cyan.vercel.app",
+    screenshot: "/images/projects/edugen.svg",
     featured: true,
   },
   {
@@ -158,6 +160,7 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
     ],
     github: "https://github.com/Rithishkrish25/Mill-Recruitment-AI",
     demo: "https://mill-recruitment-ai.vercel.app",
+    screenshot: "/images/projects/mill.svg",
   },
   {
     id: "real-estate-matcher",
@@ -181,6 +184,7 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
     techs: ["React", "TypeScript", "Three.js", "React Three Fiber", "Vite"],
     github: "https://github.com/Rithishkrish25/Toyverse-3D",
     demo: "https://toyverse-rho.vercel.app",
+    screenshot: "/images/projects/toyverse.svg",
   },
   {
     id: "margin-leak",
@@ -306,7 +310,7 @@ export const SERVICES: readonly ServiceItem[] = [
       "Clean, maintainable code you can extend later",
     ],
     techs: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
-    note: "From $80 · basic landing page delivered in 3 days",
+    note: "Basic landing page delivered in 3 days",
   },
   {
     id: "ai-chatbots",
