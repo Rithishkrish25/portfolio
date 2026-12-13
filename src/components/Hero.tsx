@@ -21,7 +21,7 @@ function LinkedInIcon({ size = 18 }: { size?: number }) {
 
 const SOCIAL_LINKS = [
   { label: "GitHub",   href: "https://github.com/Rithishkrish25",                   Icon: GitHubIcon   },
-  { label: "LinkedIn", href: "https://linkedin.com/in/rithish-krishna-a-a302a1327", Icon: LinkedInIcon },
+  { label: "LinkedIn", href: "https://linkedin.com/in/rithish-krishna-dev", Icon: LinkedInIcon },
   { label: "Email",    href: "mailto:vkrithish25@gmail.com",                         Icon: Mail         },
 ];
 
