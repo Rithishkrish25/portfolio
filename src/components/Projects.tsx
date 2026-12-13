@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, type PointerEvent } from "react";
-import { ArrowUpRight, GitBranch } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, GitBranch } from "lucide-react";
 import { PORTFOLIO_PROJECTS, type ProjectItem } from "@/data/portfolio-content";
 import Reveal from "@/components/Reveal";
 
@@ -18,8 +19,8 @@ function projectStatus(project: ProjectItem): string {
 
 const PROJECT_ACCENTS: Record<string, string> = {
   "edugen-ai": "#55C6B5",
-  "mill-recruitment-ai": "#7DD3FC",
-  "real-estate-matcher": "#A78BFA",
+  "mill-recruitment-ai": "#D4A96A",
+  "real-estate-matcher": "#818CF8",
   "toyverse-3d": "#FB923C",
   "margin-leak": "#34D399",
 };
@@ -224,10 +225,16 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
 }
 
 function ProjectLinks({ project }: { project: ProjectItem }) {
-  if (!project.github && !project.demo) return null;
-
   return (
     <div className="mt-7 flex flex-wrap items-center gap-3">
+      <Link
+        href={`/projects/${project.id}`}
+        aria-label={`Read the ${project.name} case study`}
+        className={`inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#0F766E]/40 bg-[#0F766E]/[0.06] px-4 text-sm font-semibold text-[#0F766E] transition-colors duration-200 hover:border-[#0F766E] hover:bg-[#0F766E] hover:text-white motion-reduce:transition-none ${FOCUS_RING}`}
+      >
+        Read case study
+        <ArrowRight size={14} aria-hidden="true" />
+      </Link>
       {project.demo && (
         <a
           href={project.demo}

@@ -93,6 +93,30 @@ function HeroStats() {
 
 export default function PremiumHero() {
   const ctaRef = useRef<HTMLAnchorElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const spotRaf = useRef(0);
+  const spotPos = useRef({ x: 0, y: 0 });
+
+  /* Cursor spotlight: CSS vars updated via rAF, no re-render per move */
+  function handleHeroMove(event: PointerEvent<HTMLElement>) {
+    const el = heroRef.current;
+    if (!el) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(hover: none), (pointer: coarse)").matches
+    ) {
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    spotPos.current = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    if (spotRaf.current) return;
+    spotRaf.current = requestAnimationFrame(() => {
+      spotRaf.current = 0;
+      el.style.setProperty("--spot-x", `${spotPos.current.x.toFixed(0)}px`);
+      el.style.setProperty("--spot-y", `${spotPos.current.y.toFixed(0)}px`);
+      el.style.setProperty("--spot-o", "1");
+    });
+  }
 
   function handleCtaMove(event: PointerEvent<HTMLAnchorElement>) {
     const el = ctaRef.current;
@@ -110,12 +134,19 @@ export default function PremiumHero() {
   }
 
   return (
-    <section id="hero" className="premium-hero">
+    <section
+      id="hero"
+      ref={heroRef}
+      className="premium-hero"
+      onPointerMove={handleHeroMove}
+      onPointerLeave={() => heroRef.current?.style.setProperty("--spot-o", "0")}
+    >
       <div className="premium-hero__bg" aria-hidden="true">
         <span className="aurora aurora--teal" />
         <span className="aurora aurora--cyan" />
-        <span className="aurora aurora--violet" />
+        <span className="aurora aurora--deep" />
         <span className="premium-hero__gridlines" />
+        <span className="premium-hero__spotlight" />
         <span className="premium-hero__grain" />
       </div>
       <div className="premium-hero__grid">

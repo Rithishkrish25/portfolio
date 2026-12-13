@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { portfolioProfile } from "@/data/portfolio-content";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const inter = Inter({
@@ -26,27 +27,39 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-/*
- * Deployment URL: no domain is configured in this project.
- * canonical and og:url are intentionally omitted until a production URL is known.
- * To enable them, set the NEXT_PUBLIC_SITE_URL environment variable to your domain,
- * e.g. https://rithishkrishna.dev, then uncomment the metadataBase and
- * canonical / openGraph.url fields below.
- */
+const SITE_TITLE = `${portfolioProfile.name} — ${portfolioProfile.role}`;
+const SITE_DESCRIPTION =
+  "Portfolio of Rithish Krishna A — Full Stack & AI Engineer and B.Tech AI & Data Science student at Ramco Institute of Technology, building practical applications with React, Next.js, TypeScript, Python, LangGraph and RAG. Open to internships.";
 
 export const metadata: Metadata = {
-  title: `${portfolioProfile.name} — ${portfolioProfile.role}`,
-  description:
-    "Portfolio of Rithish Krishna A — Full Stack Developer, AI/ML Engineer, and Generative AI specialist building practical applications with React, Next.js, Python and LangGraph.",
-  /*
-   * Uncomment once you have a production domain:
-   * metadataBase: new URL("https://your-domain.com"),
-   */
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "Rithish Krishna A",
+    "Full Stack Developer",
+    "AI Engineer",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Python",
+    "LangGraph",
+    "RAG",
+    "Generative AI",
+    "Ramco Institute of Technology",
+    "internship",
+  ],
+  authors: [{ name: portfolioProfile.name, url: SITE_URL }],
+  creator: portfolioProfile.name,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: `${portfolioProfile.name} — ${portfolioProfile.role}`,
-    description:
-      "Portfolio of Rithish Krishna A — Full Stack Developer, AI/ML Engineer, and Generative AI specialist building practical applications with React, Next.js, Python and LangGraph.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     type: "website",
+    url: "/",
+    siteName: `${portfolioProfile.name} — Portfolio`,
+    locale: "en_IN",
     images: [
       {
         url: "/og-image",
@@ -58,11 +71,51 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${portfolioProfile.name} — ${portfolioProfile.role}`,
-    description:
-      "Portfolio of Rithish Krishna A — Full Stack Developer, AI/ML Engineer, and Generative AI specialist.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: ["/og-image"],
   },
+};
+
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: portfolioProfile.name,
+  jobTitle: portfolioProfile.role,
+  description: SITE_DESCRIPTION,
+  url: SITE_URL,
+  email: `mailto:${portfolioProfile.email}`,
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: "Ramco Institute of Technology",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Rajapalayam",
+      addressRegion: "Tamil Nadu",
+      addressCountry: "IN",
+    },
+  },
+  sameAs: [
+    portfolioProfile.github,
+    portfolioProfile.linkedin,
+    portfolioProfile.fiverr,
+  ],
+  knowsAbout: [
+    "Full Stack Development",
+    "Artificial Intelligence",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Python",
+    "LangGraph",
+    "Retrieval-Augmented Generation",
+    "Generative AI",
+    "PostgreSQL",
+  ],
+  award: [
+    "NCAT 2025 All India Rank 27 (Category 1)",
+    "NCAT 2026 All India Rank 28 (Category 2)",
+  ],
 };
 
 export default function RootLayout({
@@ -83,6 +136,10 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
         {children}
       </body>
     </html>

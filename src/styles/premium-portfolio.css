@@ -790,10 +790,10 @@ html { scrollbar-width: thin; scrollbar-color: rgba(85, 198, 181, 0.65) #101b2d;
   background: radial-gradient(circle, rgba(56, 189, 248, 0.26) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 68%);
   animation: aurora-drift-b 20s ease-in-out infinite alternate;
 }
-.aurora--violet {
+.aurora--deep {
   width: 40vw; height: 40vw; min-width: 340px; min-height: 340px;
   bottom: -30%; left: 34%;
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.22) 0%, rgba(167, 139, 250, 0.07) 45%, transparent 68%);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, rgba(37, 99, 235, 0.06) 45%, transparent 68%);
   animation: aurora-drift-a 24s ease-in-out infinite alternate-reverse;
 }
 @keyframes aurora-drift-a {
@@ -860,7 +860,7 @@ html { scrollbar-width: thin; scrollbar-color: rgba(85, 198, 181, 0.65) #101b2d;
 .premium-role-rotator { display: inline-block; overflow: hidden; vertical-align: bottom; }
 .premium-role-word {
   display: inline-block;
-  background: linear-gradient(92deg, #55c6b5, #7dd3fc 55%, #a78bfa);
+  background: linear-gradient(92deg, #55c6b5, #38bdf8 55%, #60a5fa);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1031,7 +1031,7 @@ html { scrollbar-width: thin; scrollbar-color: rgba(85, 198, 181, 0.65) #101b2d;
   content: "";
   position: absolute; inset: -2px;
   border-radius: 18px;
-  background: linear-gradient(135deg, rgba(85, 198, 181, 0.85), rgba(56, 189, 248, 0.55), rgba(167, 139, 250, 0.7));
+  background: linear-gradient(135deg, rgba(85, 198, 181, 0.85), rgba(56, 189, 248, 0.55), rgba(212, 169, 106, 0.7));
   opacity: 0;
   filter: blur(10px);
   transition: opacity 0.45s ease;
@@ -1047,7 +1047,7 @@ html { scrollbar-width: thin; scrollbar-color: rgba(85, 198, 181, 0.65) #101b2d;
   left: 7px; top: 0; bottom: 0;
   width: 2px;
   border-radius: 2px;
-  background: linear-gradient(180deg, #55c6b5, rgba(56, 189, 248, 0.65), rgba(167, 139, 250, 0.55));
+  background: linear-gradient(180deg, #55c6b5, rgba(56, 189, 248, 0.65), rgba(212, 169, 106, 0.6));
   transform-origin: top;
   transform: scaleY(1);
   transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
@@ -1088,4 +1088,57 @@ html { scrollbar-width: thin; scrollbar-color: rgba(85, 198, 181, 0.65) #101b2d;
   .exp-timeline__line { transition: none; transform: scaleY(1); }
   .project-title-sweep, .project-visual-shot, .premium-button--shine::after { transition: none; }
   .project-visual-3d:hover .project-visual-shot { transform: none; }
+}
+
+/* ── Cursor spotlight (hero, pointer-fine only) ────────────────────────── */
+.premium-hero__spotlight {
+  position: absolute;
+  left: 0; top: 0;
+  width: 680px; height: 680px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(85, 198, 181, 0.15) 0%, rgba(56, 189, 248, 0.07) 42%, transparent 66%);
+  transform: translate3d(calc(var(--spot-x, 50vw) - 50%), calc(var(--spot-y, 40vh) - 50%), 0);
+  opacity: var(--spot-o, 0);
+  transition: opacity 0.45s ease;
+  will-change: transform, opacity;
+}
+
+/* ── Rotating conic ring around portrait card ──────────────────────────── */
+@property --ring-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.premium-portrait-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 28px;
+  padding: 2px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--ring-angle),
+    rgba(85, 198, 181, 0) 0deg,
+    rgba(85, 198, 181, 0.9) 70deg,
+    rgba(212, 169, 106, 0.85) 140deg,
+    rgba(56, 189, 248, 0.55) 210deg,
+    rgba(85, 198, 181, 0) 300deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: portrait-ring-spin 7s linear infinite;
+}
+@keyframes portrait-ring-spin {
+  to { --ring-angle: 360deg; }
+}
+@media (hover: none), (pointer: coarse) {
+  .premium-hero__spotlight { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .premium-hero__spotlight { display: none; }
+  .premium-portrait-card::before { animation: none; }
 }
