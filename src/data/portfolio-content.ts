@@ -121,8 +121,30 @@ export interface ProjectItem {
 
 export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
   {
-    id: "warrantyos",
+    id: "vannam-studio",
     index: "01",
+    name: "Vannam Studio",
+    tagline: "Design anything, beautifully — a full design platform in the browser.",
+    description:
+      "A premium Canva-like online design platform built in five phases: a Fabric.js canvas editor with 25 original templates, accounts with cloud projects, presentation / resume / whiteboard / document / video studios, an AI studio (design generator, Magic Write, background remover, Magic Resize) and collaboration with comments, brand kits, version history and a content planner.",
+    category: "Full Stack · Design Platform · AI",
+    techs: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Fabric.js",
+      "Zustand",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Tailwind CSS",
+    ],
+    demo: "https://vannam-studio-pheonix17.vercel.app",
+    screenshot: "/images/projects/vannam-studio.svg",
+    featured: true,
+  },
+  {
+    id: "warrantyos",
+    index: "02",
     name: "WarrantyOS",
     tagline: "One QR code. The complete life of every product.",
     description:
@@ -140,11 +162,10 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
     github: "https://github.com/Rithishkrish25/WarrantyOS",
     demo: "https://warrantyos-two.vercel.app",
     screenshot: "/images/projects/warrantyos.svg",
-    featured: true,
   },
   {
     id: "edugen-ai",
-    index: "02",
+    index: "03",
     name: "EduGen AI",
     tagline: "Academic content generation powered by AI.",
     description:
@@ -165,7 +186,7 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: "mill-recruitment-ai",
-    index: "03",
+    index: "04",
     name: "Mill Recruitment AI",
     tagline: "Automated hiring for manufacturing.",
     description:
@@ -185,7 +206,7 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: "real-estate-matcher",
-    index: "04",
+    index: "05",
     name: "RealEstateMatcher",
     tagline: "Natural language property search.",
     description:
@@ -196,7 +217,7 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: "toyverse-3d",
-    index: "05",
+    index: "06",
     name: "Toyverse 3D",
     tagline: "Interactive 3D vehicles in the browser.",
     description:
@@ -209,7 +230,7 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
   },
   {
     id: "margin-leak",
-    index: "06",
+    index: "07",
     name: "MarginLeak",
     tagline: "E-commerce revenue leakage analytics.",
     description:
