@@ -139,6 +139,7 @@ export const PORTFOLIO_PROJECTS: readonly ProjectItem[] = [
       "Tailwind CSS",
     ],
     demo: "https://vannam-studio-pheonix17.vercel.app",
+    github: "https://github.com/Rithishkrish25/Vannam-Studio",
     screenshot: "/images/projects/vannam-studio.svg",
     featured: true,
   },
