@@ -18,6 +18,52 @@ export interface CaseStudy {
 
 export const CASE_STUDIES: readonly CaseStudy[] = [
   {
+    slug: "vannam-studio",
+    accent: "#7C3AED",
+    problem:
+      "Small businesses, creators and students need posters, social posts, resumes and presentations every week, but professional design tools are either expensive, locked behind watermarks, or too complex to learn. Vannam Studio is an original, premium design platform that runs entirely in the browser — start from a template or an AI prompt, edit everything, collaborate, and download in HD.",
+    built: [
+      "Phase 1 — Core editor: 11 design formats plus custom sizes, 25 original editable templates, a Fabric.js canvas with text (14 professional fonts), shapes, stickers, free photos, uploads, filters, backgrounds, layers, pages, undo/redo and keyboard shortcuts, exporting PNG, JPG and multi-page PDF.",
+      "Phase 2 — Accounts and cloud: email/password auth, My Projects with folders, favourites, trash and search, per-user uploads, public share links and cloud autosave on PostgreSQL (Neon) via Drizzle ORM.",
+      "Phase 3 — More studios: presentation decks with fullscreen present mode and speaker notes, a resume builder with live-updating sections, a whiteboard with sticky notes and connectors, a rich-text document editor, and a basic video editor with timeline, trim, overlays, music and WebM export.",
+      "Phase 4 — AI studio: prompt-to-design generator producing three editable variants, Magic Write for headlines and captions, background remover with transparent PNG, AI artwork generation and Magic Resize to every format with a ZIP download pack.",
+      "Phase 5 — Collaboration and brand: email invites with view/comment/edit permissions enforced on the server, comments with replies and pinning, live presence with cursors, brand kits applied in one click, version history with restore, and a content planner calendar with download packs.",
+    ],
+    howItWorks: [
+      {
+        title: "Start from a template or a prompt",
+        detail:
+          "Pick one of 25 original templates across 11 formats, or describe the design in the AI studio and get three editable variants with matched photos, palettes and typography.",
+      },
+      {
+        title: "Edit on a professional canvas",
+        detail:
+          "Drag, resize and rotate anything; style text with professional fonts and effects; swap photos, apply filters, reorder layers and add pages — with autosave to the cloud when signed in.",
+      },
+      {
+        title: "Create every format in one place",
+        detail:
+          "The same account holds presentations, resumes, whiteboards, documents and videos, each with its own editor and export, all listed in My Projects with type badges.",
+      },
+      {
+        title: "Collaborate and stay on brand",
+        detail:
+          "Invite teammates as viewers, commenters or editors, discuss with pinned comments, see live cursors, apply a saved brand kit in one click and restore any earlier version.",
+      },
+      {
+        title: "Plan and download",
+        detail:
+          "Schedule finished designs in the content planner, then download HD PNG, JPG, PDF, WebM video or a ZIP pack of every size from Magic Resize.",
+      },
+    ],
+    status:
+      "Live at vannam-studio-pheonix17.vercel.app with all five phases working and verified end-to-end (editor export, cloud save, AI generation, background removal, two-user collaboration). Built with Next.js 15, React 19, TypeScript, Fabric.js and Zustand; data lives in permanent PostgreSQL (Neon) via Drizzle ORM.",
+    limitations: [
+      "AI features currently run on an offline engine; server-side Gemini paths are built and switch on when a Gemini API key is configured.",
+      "Video export is WebM (not MP4) and video/music files must be re-uploaded after reopening a project; email invites do not send real email yet — invitees see designs under Shared with me after signing in.",
+    ],
+  },
+  {
     slug: "warrantyos",
     accent: "#14B8A6",
     problem:
